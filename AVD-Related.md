@@ -19,8 +19,7 @@ Webhook URI: https://c3c5428b-44ae-4fbf-b987-d5b5e64752eb.webhook.cc.azure-autom
 
 ![image](https://user-images.githubusercontent.com/50022305/159830303-b81e6333-dc6e-4e1e-bf34-ae60d06c80f1.png)
 
-Next created the Run As account under automation Account\
-
+Next created the Run As account under automation Account
 ![image](https://user-images.githubusercontent.com/50022305/159831767-299e8bf9-aa8a-43af-9364-37cb51b16b70.png)
 
 A new user is created and added in the IAM
