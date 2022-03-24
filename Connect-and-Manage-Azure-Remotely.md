@@ -1,4 +1,5 @@
-
+Two Modules Az and AzureRM\
+Az is the new one to be used.
 
 ```
 PS C:\WINDOWS\system32> Get-Module
@@ -17,4 +18,30 @@ You are installing the modules from an untrusted repository. If you trust this r
 InstallationPolicy value by running the Set-PSRepository cmdlet. Are you sure you want to install the modules from
 'PSGallery'?
 [Y] Yes  [A] Yes to All  [N] No  [L] No to All  [S] Suspend  [?] Help (default is "N"): A
+```
+After installing checking and selecting context
+
+```
+PS C:\Temp> Login-AzAccount
+WARNING: TenantId 'b9fec68c-c92d-461e-9a97-3d03a0f18b82' contains more than one active subscription. First one will be
+selected for further use. To select another subscription, use Set-AzContext.
+
+Account                  SubscriptionName               TenantId                             Environment
+-------                  ----------------               --------                             -----------
+aaaaaaaaa Visual Studio Enterprise – MPN       aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa AzureCloud
+
+
+PS C:\Temp> Get-AzSubscription
+
+Name                                                     Id                                   TenantId
+----                                                     --                                   --------
+
+
+PS C:\Temp> Get-AzContext
+
+Name                                     Account             SubscriptionName    Environment         TenantId
+----                                     -------             ----------------    -----------         --------
+
+
+
 ```
