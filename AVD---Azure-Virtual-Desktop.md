@@ -1,4 +1,3 @@
-# AVD Related
 
 ## Scaling Script
 ### Create Automation Account
