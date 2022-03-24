@@ -25,7 +25,7 @@ Next created the Run As account under automation Account
 A new user is created and added in the IAM
 ![image](https://user-images.githubusercontent.com/50022305/159832520-42656812-fb07-45e0-a82a-68e25c08f28e.png)
 
-
+Run As Details
 ![image](https://user-images.githubusercontent.com/50022305/159832353-ae97bb91-2784-4439-a03d-4ca5663a0e42.png)
 
 
