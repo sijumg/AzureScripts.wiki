@@ -1,5 +1,5 @@
 # Kusto Queries
-## Query to father Log Workspace Usage
+## Gather Log Workspace Usage
 ```
 Usage
 //| where TimeGenerated > startofday(ago(20d))
@@ -8,4 +8,10 @@ Usage
 | summarize IngestedGB = sum(Quantity) / 1000 by  DataType
 | sort by IngestedGB desc
 | render piechart
+```
+## Find performance data by counter
+```
+find where TimeGenerated > ago(30d) project _BilledSize, _IsBillable, Computer, Type , CounterName| where _IsBillable == true and Type != "Usage"
+| extend computerName = tolower(tostring(split(Computer, '.')[0])) | summarize BillableDataBytes = sum(_BilledSize) by CounterName| sort by BillableDataBytes desc nulls last
+//| where CounterName == "% Processor Time"
 ```
