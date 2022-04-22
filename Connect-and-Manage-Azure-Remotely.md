@@ -44,4 +44,7 @@ Name                                     Account             SubscriptionName   
 
 
 
+Set-AzContext -Subscription ""
+
+
 ```
