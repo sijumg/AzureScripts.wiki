@@ -8,4 +8,8 @@ https://medium.com/microsoftazure/ci-deployment-for-javascript-azure-functions-u
 
 https://devblogs.microsoft.com/devops/release-flow-how-we-do-branching-on-the-vsts-team/
 
+Git Workflow\
+https://medium.com/@isaacdecoded/git-implementing-gitflow-workflow-b9d0fed494e5
+
+
 
