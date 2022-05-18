@@ -34,9 +34,20 @@ after that build and published and we can see this now.
 
 ![image](https://user-images.githubusercontent.com/50022305/168404446-1d5363fc-d117-4495-a33d-5430a5ef575b.png)
 
-
 Now continuing with APIM configuration.
 
- 
+Configured OpenAPI pointing to the backed App service.\
+![image](https://user-images.githubusercontent.com/50022305/168939898-bb1597b5-41c8-4674-ab78-a43e4aa3a309.png)
 
+Test with Get.\
+![image](https://user-images.githubusercontent.com/50022305/168940021-2675f14a-6ff0-4311-9c26-9c02633070cb.png)
+
+![image](https://user-images.githubusercontent.com/50022305/168940217-dd639c16-3300-49f6-ad74-b384c990464c.png)
+
+
+ 
+Enabled Private Endpoint for App Service. 
+![image](https://user-images.githubusercontent.com/50022305/168939760-b8973566-5c64-4848-a2e9-5f56cca65704.png)
+
+This breaks connection from APIM.
 
