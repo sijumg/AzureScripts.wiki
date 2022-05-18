@@ -49,5 +49,15 @@ Test with Get.\
 Enabled Private Endpoint for App Service. 
 ![image](https://user-images.githubusercontent.com/50022305/168939760-b8973566-5c64-4848-a2e9-5f56cca65704.png)
 
-This breaks connection from APIM.
+
+This breaks connection from APIM.\
+Below is from APIM Developer. 
+![image](https://user-images.githubusercontent.com/50022305/168944870-e58cf11c-78f3-4ae5-b5a2-86976dd94b00.png)
+
+Tried same from Consumption APIM, and this can actually tell us IP used by Consumption APIM\
+![image](https://user-images.githubusercontent.com/50022305/168944963-a6a56b6d-ccb1-4997-8d70-8b658ed5082d.png)
+
+
+
+
 
