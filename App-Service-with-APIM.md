@@ -73,6 +73,10 @@ https://docs.microsoft.com/en-us/azure/api-management/api-management-howto-ip-ad
 
 ![image](https://user-images.githubusercontent.com/50022305/168947134-f1b50ad8-cf73-4161-981a-af8d797df6d2.png)
 
+### APIM Consumption with Filtering WAF IP.
+
+
+
 
 
 
