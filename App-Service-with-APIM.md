@@ -58,8 +58,10 @@ Test with Get, and its success\
 
 
 This breaks connection from APIM.\
-Below is from APIM Developer. 
+Below is from APIM Developer\
 ![image](https://user-images.githubusercontent.com/50022305/168944870-e58cf11c-78f3-4ae5-b5a2-86976dd94b00.png)
+
+## Test from a VM to see if it works over Private endpoint
 
 ## APIM Consumption
 Tried same from Consumption APIM, and this can actually tell us IP used by Consumption APIM\
