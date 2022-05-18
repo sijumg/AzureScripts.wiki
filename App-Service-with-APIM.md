@@ -75,7 +75,8 @@ https://docs.microsoft.com/en-us/azure/api-management/api-management-howto-ip-ad
 
 ### APIM Consumption with Filtering WAF IP.
 
-
+## Enable VNET Integration for App service to connect to Function and Storage Account
+Ensuring that the existing connection from APIM is not broken
 
 
 
