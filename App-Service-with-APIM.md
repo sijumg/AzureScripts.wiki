@@ -83,4 +83,6 @@ Ensuring that the existing connection from APIM is not broken
 
 
 
+Open API Limitation.
+https://docs.microsoft.com/en-us/azure/api-management/virtual-network-concepts?tabs=stv2#subnet-size
 
