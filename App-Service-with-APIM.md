@@ -91,3 +91,26 @@ Ensuring that the existing connection from APIM is not broken
 Open API Limitation.
 https://docs.microsoft.com/en-us/azure/api-management/virtual-network-concepts?tabs=stv2#subnet-size
 
+## Rate Limit
+In APIM, under Design, inbound rules added below code\
+```
+<inbound>
+    <rate-limit calls="3" renewal-period="15" />
+    <base />
+</inbound>
+```
+![image](https://user-images.githubusercontent.com/50022305/170621644-72438211-1bce-45bd-b78a-8373c1a5c387.png)
+
+
+affect
+![image](https://user-images.githubusercontent.com/50022305/170621609-311c69c3-30a6-43a7-bd81-1512aa336467.png)
+
+
+Similarly under outbound processing added code to remove the x-powered-by, so that it does not tell that App is asp.net\
+
+Before\
+![image](https://user-images.githubusercontent.com/50022305/170621923-a1a81a76-594a-47b1-a541-18f59b27a6b2.png)
+
+
+After\
+![image](https://user-images.githubusercontent.com/50022305/170621959-384d47d7-05d4-4624-a15c-2a185c85742c.png)
