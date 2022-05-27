@@ -115,8 +115,17 @@ Before\
 After\
 ![image](https://user-images.githubusercontent.com/50022305/170621959-384d47d7-05d4-4624-a15c-2a185c85742c.png)
 
-## Add IP Filter to restrict access to APIM
-Under APIM Design, add below in the inbound global parameters. 
+## Add IP Filter to restrict access to APIM from specific external IP's
+Under APIM Design, add below in the inbound global parameters.\
+address range can also be used\
+```
+<ip-filter action="allow | forbid">
+    <address>address</address>
+    <address-range from="address" to="address" />
+</ip-filter>
+```
+https://docs.microsoft.com/en-ca/azure/api-management/api-management-access-restriction-policies#RestrictCallerIPs
+
 ![image](https://user-images.githubusercontent.com/50022305/170627823-66e76cdc-4d23-4888-916a-a19eea6acd5b.png)
 To find the right IP to add, use below method of trace from postman.
 
