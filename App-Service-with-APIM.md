@@ -91,7 +91,7 @@ Ensuring that the existing connection from APIM is not broken
 Open API Limitation.
 https://docs.microsoft.com/en-us/azure/api-management/virtual-network-concepts?tabs=stv2#subnet-size
 
-## Rate Limit
+## Securing API's - Rate Limit & removing Platform information
 In APIM, under Design, inbound rules added below code\
 ```
 <inbound>
@@ -102,7 +102,7 @@ In APIM, under Design, inbound rules added below code\
 ![image](https://user-images.githubusercontent.com/50022305/170621644-72438211-1bce-45bd-b78a-8373c1a5c387.png)
 
 
-affect
+affect\
 ![image](https://user-images.githubusercontent.com/50022305/170621609-311c69c3-30a6-43a7-bd81-1512aa336467.png)
 
 
