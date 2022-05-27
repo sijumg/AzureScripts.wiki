@@ -1,4 +1,4 @@
-# App Service Deployment
+## # App Service Deployment
 ## Create ASP.net core App for APIM testing using Sample
 Create ASP.NET core app in Visual Studio following below link\
 Link - https://carldesouza.com/create-an-asp-net-core-api-in-visual-studio-and-publish-to-azure/
@@ -114,3 +114,12 @@ Before\
 
 After\
 ![image](https://user-images.githubusercontent.com/50022305/170621959-384d47d7-05d4-4624-a15c-2a185c85742c.png)
+
+
+## Find the IP or X-Forwarded-For information in APIM Trace for external calls.
+For this, first get the subscription key from API, and then use Postman to send get request to APIM URL, with subscription key and APIM-trace enabled.
+
+![image](https://user-images.githubusercontent.com/50022305/170627580-72a6b58d-6394-4286-9d9e-3b6e3edc94e4.png)
+
+
+![image](https://user-images.githubusercontent.com/50022305/170627424-49666e10-2d13-486d-a448-6ea168e5a3a0.png)
