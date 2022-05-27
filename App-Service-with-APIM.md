@@ -1,4 +1,4 @@
-## # App Service Deployment
+# App Service Deployment
 ## Create ASP.net core App for APIM testing using Sample
 Create ASP.NET core app in Visual Studio following below link\
 Link - https://carldesouza.com/create-an-asp-net-core-api-in-visual-studio-and-publish-to-azure/
