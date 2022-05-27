@@ -45,6 +45,11 @@ after that build and published and we can see below result now in webapp.
 # APIM Configuration
 Now continuing with APIM configuration.
 Configured OpenAPI pointing to the backed App service.\
+use the swagger.json url for the OpenApi specification.
+
+![image](https://user-images.githubusercontent.com/50022305/170617966-ad21e271-23e2-4cc2-88b0-fc262f448c9e.png)
+
+
 ![image](https://user-images.githubusercontent.com/50022305/168939898-bb1597b5-41c8-4674-ab78-a43e4aa3a309.png)
 
 Test with Get, and its success\
