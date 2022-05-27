@@ -115,6 +115,11 @@ Before\
 After\
 ![image](https://user-images.githubusercontent.com/50022305/170621959-384d47d7-05d4-4624-a15c-2a185c85742c.png)
 
+## Add IP Filter to restrict access to APIM
+Under APIM Design, add below in the inbound global parameters. 
+![image](https://user-images.githubusercontent.com/50022305/170627823-66e76cdc-4d23-4888-916a-a19eea6acd5b.png)
+To find the right IP to add, use below method of trace from postman.
+
 
 ## Find the IP or X-Forwarded-For information in APIM Trace for external calls.
 For this, first get the subscription key from API, and then use Postman to send get request to APIM URL, with subscription key and APIM-trace enabled.
