@@ -22,8 +22,10 @@ Firewall Deployed
 Nothing in Default Route Table of vWAN Hub.
 ![image](https://user-images.githubusercontent.com/50022305/170803919-ed3f9c78-d5a7-4557-affc-3a71307f35ec.png)
 
+
 Go in Azure Firewall Manager and Security configuration.
 Default configuration as below.
 
-![image](https://user-images.githubusercontent.com/50022305/170804053-5fa2e454-bb52-47e6-aad1-2b7da0837dd7.png)
+![image](https://user-images.githubusercontent.com/50022305/170804096-78a1abb4-070d-47a0-b6c9-2bd99e26615e.png)
+
 
