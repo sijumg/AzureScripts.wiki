@@ -19,4 +19,6 @@ FW Policy is needed before FW can be enabled.
 Firewall Deployed
 ![image](https://user-images.githubusercontent.com/50022305/170803828-692ccbec-1aeb-406d-a86b-1a92d08473c2.png)
 
+Nothing in Default Route Table of vWAN Hub.
+![image](https://user-images.githubusercontent.com/50022305/170803919-ed3f9c78-d5a7-4557-affc-3a71307f35ec.png)
 
