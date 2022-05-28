@@ -89,7 +89,19 @@ However the VM route does not change. so without the FW setting of internet traf
 udpated it again. 
 lab closed. nowplan for next lab first, too much time when updating route tables
 
+******************************************
+# New Deployment
+## Built vWAN, vHUB, vNET, VMs
+## Secured vHUB, premium, fw-policy
+## Next Enabled FW security configuration.
+![image](https://user-images.githubusercontent.com/50022305/170824515-172af132-09e6-4075-b749-94d748461114.png)
 
+## Check vHUB route Tables - 
+
+## Check VM Routing - 
+
+
+Next add VNET connections.
 
 
 
