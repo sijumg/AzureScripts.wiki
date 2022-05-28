@@ -97,11 +97,48 @@ lab closed. nowplan for next lab first, too much time when updating route tables
 ![image](https://user-images.githubusercontent.com/50022305/170824515-172af132-09e6-4075-b749-94d748461114.png)
 
 ## Check vHUB route Tables - 
-
+Nothing changed in route table.
 ## Check VM Routing - 
+Nothing changed in routing
+## Connecting VNet Connection mgmt
+all default\
+![image](https://user-images.githubusercontent.com/50022305/170825126-66093e64-6189-46b1-9ca0-61e8548e2773.png)
+![image](https://user-images.githubusercontent.com/50022305/170825157-2e898571-288b-40eb-8dab-931b614ac8b4.png)
+![image](https://user-images.githubusercontent.com/50022305/170825798-a2db560c-935f-4892-b2af-65b07a8f18bd.png)
+
+![image](https://user-images.githubusercontent.com/50022305/170825912-2442393b-205c-44dc-acd1-08b56bf524bb.png)
+
+### Default Route table\
+![image](https://user-images.githubusercontent.com/50022305/170825934-fc2e6f83-529e-48d6-a8cc-96f55954e97c.png)
+
+### None Route table\
+![image](https://user-images.githubusercontent.com/50022305/170825959-70bf83aa-125e-473a-a628-5c33d9314a08.png)
+
+### At this time VM routing
+VM1 connected VNET\
+![image](https://user-images.githubusercontent.com/50022305/170826028-9876c470-db5d-44d8-a761-af3442874609.png)
+VM2 not connected\
+![image](https://user-images.githubusercontent.com/50022305/170826047-66b65c74-ec24-4e9a-845e-bda293f9c05b.png)
+
+### At this time FW config
+![image](https://user-images.githubusercontent.com/50022305/170826067-e5058c7e-6a4e-42dc-909b-847959fdb834.png)
+
+## Now Enabled secure private Traffic As well
+![image](https://user-images.githubusercontent.com/50022305/170826099-a59bc859-faaf-4c06-9cdc-c78a5e174eb0.png)
+![image](https://user-images.githubusercontent.com/50022305/170826283-593f9fb4-e2e6-495e-b4bd-be2b5671a13e.png)
+
+### Checking Default and None Route Table
+Default Route table\
+![image](https://user-images.githubusercontent.com/50022305/170826305-ddb38069-b8de-4f55-a75c-1d5b25425a23.png)
 
 
-Next add VNET connections.
+None Route Table\ 
+![image](https://user-images.githubusercontent.com/50022305/170826326-59173834-3b12-4453-b5df-66cb0c68cb0d.png)
+
+
+
+
+
 
 
 
