@@ -28,4 +28,75 @@ Default configuration as below.
 
 ![image](https://user-images.githubusercontent.com/50022305/170804096-78a1abb4-070d-47a0-b6c9-2bd99e26615e.png)
 
+Add Connections.
+![image](https://user-images.githubusercontent.com/50022305/170804413-3f3dbbdf-99f7-4941-aa5f-419d73d2c79f.png)
+![image](https://user-images.githubusercontent.com/50022305/170804645-8c4c98ba-6b99-486a-a74e-fad3158b1a76.png)
+Associated to None, Propogating to one, and added a test static route as well.
+so Default is still blank.
+![image](https://user-images.githubusercontent.com/50022305/170804666-6c6fde2c-7ed9-4b76-8aff-8b1746b39551.png)
+and None is also blank
+![image](https://user-images.githubusercontent.com/50022305/170804757-0045d113-7870-4f7b-af4e-91385b383e14.png)
+
+Now changing the Azure Firewall policy - FW Manager - virtual Hubs - click on virtual hub\
+Private Traffic Prefixes\
+![image](https://user-images.githubusercontent.com/50022305/170804960-0d7ef320-913c-4271-b0ab-359e2262134d.png)
+
+before\
+![image](https://user-images.githubusercontent.com/50022305/170804893-1885cc54-6116-4da4-b9ce-02a2b9626ece.png)
+
+after enabling only Internet traffic.
+warning
+![image](https://user-images.githubusercontent.com/50022305/170804987-9038279a-65bd-4294-8e5e-3502502d3b85.png)
+
+Updating virtual hub route table
+![image](https://user-images.githubusercontent.com/50022305/170805033-2197d499-e8fa-4873-8239-131c6edde25f.png)
+
+Now Associated the second vnet to Default Route table, and then it showed internet traffic secured by Az Fw.
+![image](https://user-images.githubusercontent.com/50022305/170805687-d288a8f8-16c7-4808-ad04-1017e5e557c9.png)
+also in VM route table it is showing.
+![image](https://user-images.githubusercontent.com/50022305/170805706-aa9a10f6-cd54-4f94-985b-24f976c4243c.png)
+also in default route table entry for internet came.
+
+Selected the vnet connection and clicked remove internet traffic secuurity, that removed from here and also from VM routes.
+
+Next went back to Az firewall and made internet traffic back to "None"
+![image](https://user-images.githubusercontent.com/50022305/170805888-792e6e32-5d71-4067-af0d-0fe3c39a552a.png)
+This removed the internet route from default route table, but added below. which means it is propogating.
+![image](https://user-images.githubusercontent.com/50022305/170806367-4ee0a159-eef6-460a-b0a9-93bb45805b5c.png)
+checking propogation on default route table.
+![image](https://user-images.githubusercontent.com/50022305/170806395-4480a5a9-aac4-403c-a2f1-68ef2e421f95.png)
+
+went ahead and edited propogation, to remove it, and it started another deployment.
+made propogation to none route table. so this cleared default route table.
+![image](https://user-images.githubusercontent.com/50022305/170806782-20773823-fc49-4759-a04e-644ed73abd4d.png)
+
+Now again trying to enable secure internet traffic but the button is grayed out.
+![image](https://user-images.githubusercontent.com/50022305/170806814-bbad2c47-1070-4c07-80d4-4d35adf1523e.png)
+so the global setting is needed,
+
+now lets try to add 0.0.0.0 in default route table see what happens.
+
+![image](https://user-images.githubusercontent.com/50022305/170806886-29bcc9cc-77f8-4f08-80a2-897607a6c4c0.png)
+
+It took a while
+checking default route table - 
+Route is shown there. \
+![image](https://user-images.githubusercontent.com/50022305/170807270-27609064-b256-4681-a738-7281cf94a910.png)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
