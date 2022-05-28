@@ -132,8 +132,31 @@ Default Route table\
 ![image](https://user-images.githubusercontent.com/50022305/170826305-ddb38069-b8de-4f55-a75c-1d5b25425a23.png)
 
 
-None Route Table\ 
+None Route Table
+This was found that UI, is not consistent so use cli to check check routes, faster and correct. 
 ![image](https://user-images.githubusercontent.com/50022305/170826326-59173834-3b12-4453-b5df-66cb0c68cb0d.png)
+
+Connections
+![image](https://user-images.githubusercontent.com/50022305/170826440-c0103d07-6ff9-48b9-920b-b61a60bafb08.png)
+
+## Next Add second connection to vHUB
+![image](https://user-images.githubusercontent.com/50022305/170826643-aa2c8521-e738-45ab-a50c-7cd8091562da.png)
+![image](https://user-images.githubusercontent.com/50022305/170827158-213ca309-259e-465d-93fa-1759f535662b.png)
+![image](https://user-images.githubusercontent.com/50022305/170827164-89e61532-0bca-44e2-a7e2-4865a32af4d4.png)
+Now None Route table shows empty at some time, but populated at others.
+![image](https://user-images.githubusercontent.com/50022305/170827212-d6df9d52-daf5-43ee-ac94-ba455a8531a5.png)
+and Deafault Route table
+![image](https://user-images.githubusercontent.com/50022305/170827267-042b2e14-c88d-47c1-a44d-be3da7f34070.png)
+ Turns out UI can be late to refresh and show still routes in none-route table.
+eg see below
+![image](https://user-images.githubusercontent.com/50022305/170827458-0f815498-3a33-4a1f-aac9-dfb91759000d.png)
+
+```command to check from cli
+az network vhub route-table route list --name defaultRouteTable --resource-group 1-55393af9-playground-sandbox --vhub-name lab-vwan-hub
+az network vhub route-table route list --name noneRouteTable --resource-group 1-55393af9-playground-sandbox --vhub-name lab-vwan-hub
+```
+
+
 
 
 
