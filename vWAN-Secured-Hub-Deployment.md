@@ -176,6 +176,17 @@ and VM2 Routing
 
 ### Now Editing new Route table VNET_RT to put default route - 0.0.0.0/0 to Az FW
 
+![image](https://user-images.githubusercontent.com/50022305/170828259-3eb85504-6e99-4373-b755-1b1f61a7782b.png)
+
+
+Route updated for VNET_RT
+
+![image](https://user-images.githubusercontent.com/50022305/170828225-856656a4-11d6-46c1-bf52-7bce6c57d2e0.png)
+
+
+This modified the Az FW config. 
+
+![image](https://user-images.githubusercontent.com/50022305/170828199-f8543d79-bbc9-48c0-b471-8a1d9b4aeb5e.png)
 
 
 
