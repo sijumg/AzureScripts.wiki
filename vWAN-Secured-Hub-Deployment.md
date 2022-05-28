@@ -143,6 +143,7 @@ Connections
 ![image](https://user-images.githubusercontent.com/50022305/170826643-aa2c8521-e738-45ab-a50c-7cd8091562da.png)
 ![image](https://user-images.githubusercontent.com/50022305/170827158-213ca309-259e-465d-93fa-1759f535662b.png)
 ![image](https://user-images.githubusercontent.com/50022305/170827164-89e61532-0bca-44e2-a7e2-4865a32af4d4.png)
+### Route Tables
 Now None Route table shows empty at some time, but populated at others.
 ![image](https://user-images.githubusercontent.com/50022305/170827212-d6df9d52-daf5-43ee-ac94-ba455a8531a5.png)
 and Deafault Route table
@@ -155,6 +156,34 @@ eg see below
 az network vhub route-table route list --name defaultRouteTable --resource-group 1-55393af9-playground-sandbox --vhub-name lab-vwan-hub
 az network vhub route-table route list --name noneRouteTable --resource-group 1-55393af9-playground-sandbox --vhub-name lab-vwan-hub
 ```
+
+### VM Routes
+![image](https://user-images.githubusercontent.com/50022305/170827560-4f5cbd8a-f091-4450-a13b-13d47d533599.png)
+![image](https://user-images.githubusercontent.com/50022305/170827575-474f63d9-6866-461d-8937-e52422f7a7a4.png)
+
+## Now Adding new Route Table
+![image](https://user-images.githubusercontent.com/50022305/170827904-d6dadaf7-83bf-48c9-83a2-11c95c501169.png)
+in Azure FW it shows
+![image](https://user-images.githubusercontent.com/50022305/170827923-9d1d24b3-8c6c-40bb-801f-d67784a82b02.png)
+and Route table
+![image](https://user-images.githubusercontent.com/50022305/170827977-8c0f476e-3c8c-4b36-80a2-aee612374b92.png)
+
+![image](https://user-images.githubusercontent.com/50022305/170827990-8e6765bb-22a1-4e5f-a9d8-ae840c3dcfbf.png)
+
+and VM2 Routing
+
+![image](https://user-images.githubusercontent.com/50022305/170828025-495390be-ebd4-470c-b293-8060487d097b.png)
+
+### Now Editing new Route table VNET_RT to put default route - 0.0.0.0/0 to Az FW
+
+
+
+
+
+
+
+
+
 
 
 
