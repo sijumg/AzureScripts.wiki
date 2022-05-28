@@ -83,6 +83,12 @@ checking default route table -
 Route is shown there. \
 ![image](https://user-images.githubusercontent.com/50022305/170807270-27609064-b256-4681-a738-7281cf94a910.png)
 
+However the VM route does not change. so without the FW setting of internet traffic, this will not work.
+![image](https://user-images.githubusercontent.com/50022305/170807341-5c6ad103-03a2-440c-a400-c250e9ba25c8.png)
+
+udpated it again. 
+lab closed. nowplan for next lab first, too much time when updating route tables
+
 
 
 
