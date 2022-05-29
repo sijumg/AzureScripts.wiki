@@ -234,6 +234,50 @@ So this confirms the understanding that all routing is still direct and not goin
 ### configure FW Security for public and private.
 ![image](https://user-images.githubusercontent.com/50022305/170888245-36838e51-d5fd-49d8-a2f8-706c9df59bf7.png)
 
+both vm rdp is still connected. but outbound internet has stopped.
+trying direct ip of vm1, which has now stopped.
+Route now goes to vHUB.
+![image](https://user-images.githubusercontent.com/50022305/170888959-00d5b96f-b058-4ed0-bb4a-dc3c1d3fde0f.png)
+![image](https://user-images.githubusercontent.com/50022305/170889162-87cda73f-4569-4933-a8ca-564b0a810714.png)
+
+FW rule for internet for VM1
+After FW rule internet browsing is working from VM1 only. Internet from VM2 is not working.
+
+and VM1 oubound IP using of Fw.
+FW rule for VNet to Vnet, from VM2 to VM1 ICMP, after FW rule that is working for VM2. reverse does not work as no FW rule.
+![image](https://user-images.githubusercontent.com/50022305/170889638-ab0c3970-9d2d-4e5c-83ef-4d71f05e6e7a.png)
+
+Added internet rule for VM2 as well.
+Browsing internernet from vm2 working now through Fw.
+
+create new route table and associated mgmt, vm1 to it.
+after this test vm1 internet works, and then add rule for icmp to vm2 and test if that works. 
+Internet from VM1 still works
+vm2 to vm1 ping still works
+vm1 to vm2 ping is failing
+added Rule to allow that, and testing now.
+![image](https://user-images.githubusercontent.com/50022305/170890281-8ac372fb-f34a-4e76-9001-c950d9c7d0da.png)
+
+
+
+mgmt-vnet is associated with custom route table VNETRT
+
+![image](https://user-images.githubusercontent.com/50022305/170890246-af0a734f-89ca-454d-8a15-c3b9fd41a64a.png)
+
+vm1 is part of mgmt-vnet
+![image](https://user-images.githubusercontent.com/50022305/170890337-685866e2-7d7b-4b8d-aa72-d5dec5cea41a.png)
+
+
+Final vm1 to vm2 ping is working through FW
+![image](https://user-images.githubusercontent.com/50022305/170890272-f2915ba4-745b-4e30-a2f2-3cdec02cae47.png)
+
+![image](https://user-images.githubusercontent.com/50022305/170890281-8ac372fb-f34a-4e76-9001-c950d9c7d0da.png)
+
+Could not delete and test, by then FW got deleted.
+
+
+
+
 
 
 
