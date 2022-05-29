@@ -188,6 +188,56 @@ This modified the Az FW config.
 
 ![image](https://user-images.githubusercontent.com/50022305/170828199-f8543d79-bbc9-48c0-b471-8a1d9b4aeb5e.png)
 
+and Changed the VM Routing as well.
+
+![image](https://user-images.githubusercontent.com/50022305/170828296-9a34c63d-fdbe-45bf-97fa-5ce7410b7a36.png)
+
+As only Internet is added, if we add private range this will also be protected from here. 
+Added those as well.
+![image](https://user-images.githubusercontent.com/50022305/170828524-33fd99a6-55ab-4227-a4a7-4b05bf3155db.png)
+
+VM routes show it
+
+![image](https://user-images.githubusercontent.com/50022305/170828650-e17482c3-a8d7-4f00-a5aa-29bac28e091c.png)
+
+
+Still AZ Fw setting shows unsecured.
+
+![image](https://user-images.githubusercontent.com/50022305/170828632-6afba296-dce3-4e5e-92e7-f5f1746bf1bf.png)
+so toggling that manually to see.
+did not work, Azure FW settings keep showing unsecured for private.
+
+## Started testing of VM connectivity - 3rd Attempt
+VWAN, Hub, VNet, VM, FW, FW policy for RDP DNAT
+
+### RDP to VM1, before connecting VNET to vHUB.
+VM1 has a public IP.
+When VM1 goes to Internet it uses its assigned public IP.
+![image](https://user-images.githubusercontent.com/50022305/170887466-d1dd82ca-3d4a-4bcf-8164-f7ba8aaa7e3f.png)
+![image](https://user-images.githubusercontent.com/50022305/170887473-f416ca20-13d2-449f-91c2-78c24cae592a.png)
+
+### Connect both vnet to vHUB.
+Still VM1 routing is through same public IP.
+and both default and none route table are empty.
+
+Trying RDP through Azure FW.
+RDP works for vm2 through Az FW DNAT
+RDP also works for vm1 through Az FW DNAT, and it took over the direct RDP.
+
+Checking outbound IP for VM2, which does not have a public IP assigned.
+It takes an IP which is not assigned to FW. 
+![image](https://user-images.githubusercontent.com/50022305/170888205-0d3fc0dc-194d-43c5-95a1-71b913cf2275.png)
+![image](https://user-images.githubusercontent.com/50022305/170888213-6c9e1c0a-b0ff-4dd5-9979-ffc1960c1af9.png)
+So this confirms the understanding that all routing is still direct and not going through Az FW.
+
+
+### configure FW Security for public and private.
+![image](https://user-images.githubusercontent.com/50022305/170888245-36838e51-d5fd-49d8-a2f8-706c9df59bf7.png)
+
+
+
+
+
 
 
 
