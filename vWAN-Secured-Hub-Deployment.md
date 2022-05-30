@@ -273,7 +273,20 @@ Final vm1 to vm2 ping is working through FW
 
 ![image](https://user-images.githubusercontent.com/50022305/170890281-8ac372fb-f34a-4e76-9001-c950d9c7d0da.png)
 
-Could not delete and test, by then FW got deleted.
+Tested deleting the rule, and it stops.
+Also added rule other way now both VMs can talk to each other. 
+
+Next, updated the Default route table to remove 0.0.0.0/0
+![image](https://user-images.githubusercontent.com/50022305/170912224-c7a71ca1-b29a-4123-bc80-dfbe92436e74.png)
+VM1 route table has updated to - 
+![image](https://user-images.githubusercontent.com/50022305/170912285-4f0929b8-d3d5-43b1-bf8f-d35d347154e5.png)
+
+Also from within the VM the outbound IP for internet has changed, which shows that now the traffic for VM1 to internet is direct.
+![image](https://user-images.githubusercontent.com/50022305/170912406-792cf9f2-256b-45b7-8584-88e6adca1a95.png)
+
+and at the same time the traffic to VM2 10.204.52.4 is flowing through Az FW.
+
+
 
 
 
