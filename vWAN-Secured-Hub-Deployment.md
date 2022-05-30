@@ -286,6 +286,25 @@ Also from within the VM the outbound IP for internet has changed, which shows th
 
 and at the same time the traffic to VM2 10.204.52.4 is flowing through Az FW.
 
+Verified by updating the Fw rules to only allow VM2 to ping VM1. 
+![image](https://user-images.githubusercontent.com/50022305/170913784-abc1065f-80b9-4800-9d68-b216f25df801.png)
+
+result
+VM2 can still ping VM1, and goes to internet = both through Azure Firewall
+![image](https://user-images.githubusercontent.com/50022305/170913859-c4e7b390-354d-4ebe-9be0-949be8b9b178.png)
+![image](https://user-images.githubusercontent.com/50022305/170913881-b9bfcad6-0fdb-467c-83de-3bab47382ea8.png)
+
+VM1 can go to internet, but direct.
+and VM1 cannot ping VM2 any more, as the FW rule is removed. it took 10 mins to delete fw rule to take affect, even after update of policy successful.
+![image](https://user-images.githubusercontent.com/50022305/170913978-63b247a2-46f9-4771-b79e-b74c84c5389e.png)
+
+so concluding that VM1, attached to default route table, by mgmt-vnet association, is going now direct to internet, and to vnet through FW
+VM2, attached to VNETRT route table, through sapqa vnet association is going to internet and vnet, through az FW.
+
+
+
+
+
 
 
 
