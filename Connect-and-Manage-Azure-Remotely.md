@@ -48,3 +48,14 @@ Set-AzContext -Subscription ""
 
 
 ```
+
+
+
+In Azure CLI
+```
+az account list
+az account show
+az account set --subscription "CA-name of your subscription"
+az group list - verify with this
+```
+
