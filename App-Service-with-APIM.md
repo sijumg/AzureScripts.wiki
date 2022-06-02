@@ -81,7 +81,8 @@ https://docs.microsoft.com/en-us/azure/api-management/api-management-howto-ip-ad
 
 ![image](https://user-images.githubusercontent.com/50022305/168947134-f1b50ad8-cf73-4161-981a-af8d797df6d2.png)
 
-### APIM Consumption with Filtering WAF IP.
+## APIM Consumption with Filtering WAF IP.
+## Webapp with Private endpoint, check the dns resolution.
 
 ## Enable VNET Integration for App service to connect to Function and Storage Account
 Ensuring that the existing connection from APIM is not broken
@@ -137,3 +138,19 @@ For this, first get the subscription key from API, and then use Postman to send 
 
 
 ![image](https://user-images.githubusercontent.com/50022305/170627424-49666e10-2d13-486d-a448-6ea168e5a3a0.png)
+
+
+## Adding Access Restriction in WebApp, on top of APIM Filter.
+before any access restriction. App service is accessible from internet\
+![image](https://user-images.githubusercontent.com/50022305/171698451-59452c24-bc05-40c3-9869-0fe422d6fe42.png)
+
+![image](https://user-images.githubusercontent.com/50022305/171699078-bda75ed8-9e28-48c4-90e8-26aa00a262bd.png)
+
+Very big list of ip rule will need to be added, and if Azure changes it we have risk of updating it on time\
+but leaving it open is even bigger risk\
+![image](https://user-images.githubusercontent.com/50022305/171726347-c92baaf6-d8c9-4c2b-8f90-1d9b5705b1bd.png)
+
+
+
+
+
