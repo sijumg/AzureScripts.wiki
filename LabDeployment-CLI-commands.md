@@ -4,8 +4,8 @@
 rg=vwan-network
 location=canadacentral
 
-az network vnet create -g $rg -n vnet-sap-qa --address-prefix 10.204.52.0/24 \
-    --subnet-name snet-sap-qa-web --subnet-prefix 10.204.52.0/27 --location $location
+az network vnet create -g $rg -n vnet-sap-prd --address-prefix 10.204.53.0/24 \
+    --subnet-name snet-sap-prod-web --subnet-prefix 10.204.53.0/27 --location $location
 
 az network vnet create -g $rg -n vnet-mgmt --address-prefix 10.204.20.0/24 \
     --subnet-name snet-mgmt --subnet-prefix 10.204.20.0/24 --location $location	
@@ -41,5 +41,9 @@ az vm create \
 
 
 ## Checking vHUB Route Tables
-rg=1-67df07ed-playground-sandbox
+rg=vwan-network
 az network vhub route-table route list --name defaultroutetable --resource-group $rg --vhub-name lab-vwan-hub
+
+
+
+
