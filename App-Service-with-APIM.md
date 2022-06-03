@@ -157,6 +157,13 @@ When we add just the apimanagement still the access is restricted, as apimanagem
 
 ![image](https://user-images.githubusercontent.com/50022305/171767711-afe1531b-68ec-44fb-a702-27d84ca6b63d.png)
 
+Edited to include - 
+![image](https://user-images.githubusercontent.com/50022305/171769482-6761b088-75a3-4a9d-9b9d-b37e2e4f2533.png)
+![image](https://user-images.githubusercontent.com/50022305/171769512-e2a9f8b9-9519-4fde-b409-120617c5eefc.png)
+![image](https://user-images.githubusercontent.com/50022305/171769586-ad9efa7d-df77-42c0-93f4-966a31f584f5.png)
+
+
+
 
 
 
