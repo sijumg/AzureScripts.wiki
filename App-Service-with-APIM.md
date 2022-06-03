@@ -150,6 +150,12 @@ Very big list of ip rule will need to be added, and if Azure changes it we have 
 but leaving it open is even bigger risk\
 ![image](https://user-images.githubusercontent.com/50022305/171726347-c92baaf6-d8c9-4c2b-8f90-1d9b5705b1bd.png)
 
+When we add just the apimanagement still the access is restricted, as apimanagement servicetag only cover the management side IP's.
+![image](https://user-images.githubusercontent.com/50022305/171764770-09eee6a3-f1d3-4fdb-baca-f8f1b408c631.png)
+
+![image](https://user-images.githubusercontent.com/50022305/171765317-1f17def9-e958-4f14-8164-2b6c6f7bc16c.png)
+
+
 
 
 
