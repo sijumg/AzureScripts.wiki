@@ -166,8 +166,21 @@ Edited to include -
 ![image](https://user-images.githubusercontent.com/50022305/171770768-608bd1c0-9477-4a81-9449-ac2ec27a12b2.png)
 
 VNET integration is successfully done, and APIM remains accessible.
-Next create a DB and try connectivity. Update this app in some way to connect to DB from main page.
+
+## VNET integration testing with DB
+Created a new webapp and DB using article - \
 https://docs.microsoft.com/en-us/azure/app-service/app-service-web-tutorial-dotnet-sqldatabase
+
+Disabling access from Azure services stops connectivity from webapp to db.
+![image](https://user-images.githubusercontent.com/50022305/171930125-cb2cd8ec-1eae-4e7d-a015-587b88515e69.png)
+![image](https://user-images.githubusercontent.com/50022305/171930171-2820b240-e580-4abf-a0c4-1696771e3fe3.png)
+
+### Enabling VNET integration for Webapp and Private Endpoint for DB
+#### private endpoint for DB
+the subnet used for VNet integration cannot be used, new pe subnet will be required.
+![image](https://user-images.githubusercontent.com/50022305/171931777-36043e1f-e305-4c22-baf5-0c49c098b5cb.png)
+
+
 
 check this article - https://docs.microsoft.com/en-ca/azure/app-service/network-secure-outbound-traffic-azure-firewall
 
