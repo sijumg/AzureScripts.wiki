@@ -167,6 +167,8 @@ Edited to include -
 
 VNET integration is successfully done, and APIM remains accessible.
 Next create a DB and try connectivity. Update this app in some way to connect to DB from main page.
+https://docs.microsoft.com/en-us/azure/app-service/app-service-web-tutorial-dotnet-sqldatabase
+
 check this article - https://docs.microsoft.com/en-ca/azure/app-service/network-secure-outbound-traffic-azure-firewall
 
 
