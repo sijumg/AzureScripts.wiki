@@ -162,7 +162,12 @@ Edited to include -
 ![image](https://user-images.githubusercontent.com/50022305/171769512-e2a9f8b9-9519-4fde-b409-120617c5eefc.png)
 ![image](https://user-images.githubusercontent.com/50022305/171769586-ad9efa7d-df77-42c0-93f4-966a31f584f5.png)
 
+## VNet integration for App Service.
+![image](https://user-images.githubusercontent.com/50022305/171770768-608bd1c0-9477-4a81-9449-ac2ec27a12b2.png)
 
+VNET integration is successfully done, and APIM remains accessible.
+Next create a DB and try connectivity. Update this app in some way to connect to DB from main page.
+check this article - https://docs.microsoft.com/en-ca/azure/app-service/network-secure-outbound-traffic-azure-firewall
 
 
 
