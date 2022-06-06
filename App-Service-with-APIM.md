@@ -226,6 +226,16 @@ Now Name resolution and app works.\
 ![image](https://user-images.githubusercontent.com/50022305/172215166-269d4ec8-956a-41a5-b238-f2d23e05eaab.png)
 ![image](https://user-images.githubusercontent.com/50022305/172215285-6fc857f0-f09b-4658-bc82-46661f63ffd6.png)
 
+Deleted Peering between app-vnet and db-vnet, this broke the tcpping. \
+![image](https://user-images.githubusercontent.com/50022305/172232798-f66b6e47-2606-45c7-af0b-0848110721ec.png)
+
+reenabled peering, and removed private dns entry, tcp ping still works on IP. so good to check for troubleshooting.
+
+
+SET command \
+![image](https://user-images.githubusercontent.com/50022305/172238305-f2679309-b7e8-4b41-a8ce-1c67db771eb5.png)
+
+
 
 
 
@@ -241,6 +251,8 @@ Now Name resolution and app works.\
 Create a VM in a subnet, and access DB over Private endpoint and see what ip resolves in DNS.
 check this article - https://docs.microsoft.com/en-ca/azure/app-service/network-secure-outbound-traffic-azure-firewall
 
+Seucring the SCM site, using RBAC authorization. restricted access ??
+https://github.com/projectkudu/kudu/wiki/Accessing-the-kudu-service
 
 
 
