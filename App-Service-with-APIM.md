@@ -168,20 +168,47 @@ Edited to include -
 VNET integration is successfully done, and APIM remains accessible.
 
 ## VNET integration testing with DB
-Created a new webapp and DB using article - \
+1. Created a new webapp and DB using article - \
 https://docs.microsoft.com/en-us/azure/app-service/app-service-web-tutorial-dotnet-sqldatabase
 
-Disabling access from Azure services stops connectivity from webapp to db.
+1. Disabling access from Azure services stops connectivity from webapp to db.
 ![image](https://user-images.githubusercontent.com/50022305/171930125-cb2cd8ec-1eae-4e7d-a015-587b88515e69.png)
 ![image](https://user-images.githubusercontent.com/50022305/171930171-2820b240-e580-4abf-a0c4-1696771e3fe3.png)
 
+1. reenabling access and tested connectivity from kudu
+![image](https://user-images.githubusercontent.com/50022305/171934515-9bba992e-ea5d-4301-aa17-f2472e597f0f.png)
+
+
 ### Enabling VNET integration for Webapp and Private Endpoint for DB
-#### private endpoint for DB
+
+1. Private endpoint for DB
 the subnet used for VNet integration cannot be used, new pe subnet will be required.
 ![image](https://user-images.githubusercontent.com/50022305/171931777-36043e1f-e305-4c22-baf5-0c49c098b5cb.png)
 
+created new pe in new subnet \
+![image](https://user-images.githubusercontent.com/50022305/171943588-b3e8a647-007b-496a-952c-c49439224540.png)
+![image](https://user-images.githubusercontent.com/50022305/171943664-501c9ad0-6330-41c8-b140-0c77c6124688.png)
+![image](https://user-images.githubusercontent.com/50022305/171943700-3805939c-71df-4aa3-83fc-ea18ad296047.png)
+
+Access from Azure resources is still enabled, and webapp to db connectivity is working.
+when checking from webapp console, the private endpoint shows reachable, but it looks like it is actually contacting over public interface.\
+![image](https://user-images.githubusercontent.com/50022305/171948492-99ef5db3-a138-4f74-82b9-aedd4f6502aa.png)
+
+Lets test that by disabling public access. \
+![image](https://user-images.githubusercontent.com/50022305/171948642-03f13214-3716-48c2-820c-76d3d9f81611.png)
 
 
+
+
+
+
+
+
+
+
+
+
+Create a VM in a subnet, and access DB over Private endpoint and see what ip resolves in DNS.
 check this article - https://docs.microsoft.com/en-ca/azure/app-service/network-secure-outbound-traffic-azure-firewall
 
 
