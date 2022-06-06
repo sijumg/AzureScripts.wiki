@@ -81,11 +81,6 @@ https://docs.microsoft.com/en-us/azure/api-management/api-management-howto-ip-ad
 
 ![image](https://user-images.githubusercontent.com/50022305/168947134-f1b50ad8-cf73-4161-981a-af8d797df6d2.png)
 
-## APIM Consumption with Filtering WAF IP.
-## Webapp with Private endpoint, check the dns resolution.
-
-## Enable VNET Integration for App service to connect to Function and Storage Account
-Ensuring that the existing connection from APIM is not broken
 
 
 
@@ -116,7 +111,8 @@ Before\
 After\
 ![image](https://user-images.githubusercontent.com/50022305/170621959-384d47d7-05d4-4624-a15c-2a185c85742c.png)
 
-## Add IP Filter to restrict access to APIM from specific external IP's
+## APIM Consumption with Filtering WAF IP.
+### Add IP Filter to restrict access to APIM from specific external IP's
 Under APIM Design, add below in the inbound global parameters.\
 address range can also be used\
 ```
@@ -139,6 +135,7 @@ For this, first get the subscription key from API, and then use Postman to send 
 
 ![image](https://user-images.githubusercontent.com/50022305/170627424-49666e10-2d13-486d-a448-6ea168e5a3a0.png)
 
+# App Service Configuration
 
 ## Adding Access Restriction in WebApp, on top of APIM Filter.
 before any access restriction. App service is accessible from internet\
