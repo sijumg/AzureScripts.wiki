@@ -197,6 +197,36 @@ when checking from webapp console, the private endpoint shows reachable, but it 
 Lets test that by disabling public access. \
 ![image](https://user-images.githubusercontent.com/50022305/171948642-03f13214-3716-48c2-820c-76d3d9f81611.png)
 
+This breaks the connection in webapp to DB \
+
+![image](https://user-images.githubusercontent.com/50022305/172212873-7482f3d8-fd7f-4dbd-ae68-e64cbf3d6bba.png)
+
+Another Tool to test dns resolution in webapp, nameresolver.exe
+![image](https://user-images.githubusercontent.com/50022305/172213007-d3c14203-f700-40ee-a0b5-d5394d34138f.png)
+
+Peered DB and App vnets
+![image](https://user-images.githubusercontent.com/50022305/172213223-eaaee781-052d-4b8f-8401-ec93a948cb61.png)
+
+DB public access is disabled, private endpoint is created, and the app and db vnet are also peered. still name resolution shows public ip.\
+Now link the app vnet also to private dns zone.\
+![image](https://user-images.githubusercontent.com/50022305/172213949-73d7a7bd-2558-452d-a4d2-ee3395b56aea.png)
+
+this breaks the name resolution to public as well.
+![image](https://user-images.githubusercontent.com/50022305/172213516-ef5c8469-2cfc-4ab5-9284-1a56ee5159e5.png)
+
+error message also changed. 
+![image](https://user-images.githubusercontent.com/50022305/172213881-2aed12fa-f0f3-47d2-b580-6c6dd318f26f.png)
+
+For dns resolution to work we need an entry created in private dns zone. 
+
+![image](https://user-images.githubusercontent.com/50022305/172214922-16c27311-652a-4fb6-b62d-87548a9c0a0a.png)
+![image](https://user-images.githubusercontent.com/50022305/172215040-d829d0e2-b2f9-4ce0-be5b-5913646c1260.png)
+
+Now Name resolution and app works.\
+![image](https://user-images.githubusercontent.com/50022305/172215166-269d4ec8-956a-41a5-b238-f2d23e05eaab.png)
+![image](https://user-images.githubusercontent.com/50022305/172215285-6fc857f0-f09b-4658-bc82-46661f63ffd6.png)
+
+
 
 
 
