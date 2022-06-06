@@ -247,12 +247,16 @@ SET command \
 
 
 
-
+## Private Endpoint Name Resolution
 1. 1. Create a VM in a subnet, and access DB over Private endpoint and see what ip resolves in DNS. Kind of done with webapp, as was able to check nslookup.
 1. 1. check this article - https://docs.microsoft.com/en-ca/azure/app-service/network-secure-outbound-traffic-azure-firewall
 
+## KeyVault Integration
 1. 1. KeyVault integration testing for Webapp.
 
+## Custom domain and Certificates
+
+## Secure SCM
 1. 1. Seucring the SCM site, using RBAC authorization. restricted access ??
 1. 1. 1. https://github.com/projectkudu/kudu/wiki/Accessing-the-kudu-service
 
