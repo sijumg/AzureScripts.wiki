@@ -251,7 +251,43 @@ SET command \
 1. 1. check this article - https://docs.microsoft.com/en-ca/azure/app-service/network-secure-outbound-traffic-azure-firewall
 
 ## KeyVault Integration
-1. 1. KeyVault integration testing for Webapp.
+1. KeyVault integration testing for Webapp.
+
+1. Create a Keyvault
+1. Enable managed identity for Webapp
+First case with system assigned managed Identity.\
+![image](https://user-images.githubusercontent.com/50022305/172451028-c1570483-1874-4fdf-88a9-654a8c4528d7.png)
+![image](https://user-images.githubusercontent.com/50022305/172451725-7bae16c9-54b2-422d-8264-e34569fde825.png)
+
+1. Add Policy in keyvault \
+Look with webapp name\
+![image](https://user-images.githubusercontent.com/50022305/172452387-86d4d417-4dd1-4638-b92e-dd5b6c076878.png)
+or with Object ID\
+![image](https://user-images.githubusercontent.com/50022305/172452628-dca50fd7-1aff-48f6-a6c1-ff304348e2c3.png)
+![image](https://user-images.githubusercontent.com/50022305/172452790-1c609287-3169-467d-ab1b-a6d7dc98b41e.png)
+![image](https://user-images.githubusercontent.com/50022305/172453147-dfd55d10-dc4e-487f-99ba-63e920ec155a.png)
+
+1. Create connection string as a "secret"\
+in value field, paste the connection string from webapp configuration. \
+![image](https://user-images.githubusercontent.com/50022305/172453673-2c5c73e0-2578-4732-82cd-bfe74dd67a08.png)
+
+1. Edit Web app to use the secret.
+syntax - @Microsoft.KeyVault(SecretUri=https://abcdef.vault.azure.net/secrets/kvdbsecret) or https://abcdef.vault.azure.net/secrets/kvdbsecret/<version>
+
+![image](https://user-images.githubusercontent.com/50022305/172460452-b2bc789f-4595-4336-a8f5-4c60c0ed70e3.png)
+
+1. Edit Keyvault now to use Private Endpoint.
+![image](https://user-images.githubusercontent.com/50022305/172470916-d2aac789-245b-4a6e-940d-d1931a7cf07d.png)
+
+![image](https://user-images.githubusercontent.com/50022305/172473380-82b57f0e-02d3-4dcc-9075-0dcca53fccbf.png)
+
+
+https://docs.microsoft.com/en-us/azure/key-vault/general/private-link-diagnostics#query-the-healthstatus-endpoint-of-the-key-vault
+
+
+
+
+
 
 ## Custom domain and Certificates
 
