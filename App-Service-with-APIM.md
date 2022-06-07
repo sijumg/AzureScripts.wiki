@@ -138,6 +138,8 @@ For this, first get the subscription key from API, and then use Postman to send 
 # App Service Configuration
 
 ## Adding Access Restriction in WebApp, on top of APIM Filter.
+to find the self ip = https://api.my-ip.io/ip
+
 before any access restriction. App service is accessible from internet\
 ![image](https://user-images.githubusercontent.com/50022305/171698451-59452c24-bc05-40c3-9869-0fe422d6fe42.png)
 
