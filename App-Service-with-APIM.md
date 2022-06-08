@@ -234,6 +234,9 @@ reenabled peering, and removed private dns entry, tcp ping still works on IP. so
 SET command \
 ![image](https://user-images.githubusercontent.com/50022305/172238305-f2679309-b7e8-4b41-a8ce-1c67db771eb5.png)
 
+Find IP assigned to Web app, use WEBSITE_PRIVATE_IP vairable \
+The private IP assigned to an instance is exposed via the environment variable, WEBSITE_PRIVATE_IP. \
+![image](https://user-images.githubusercontent.com/50022305/172641114-be5f1315-f6f7-4e59-8d60-847a978a9569.png)
 
 
 
