@@ -307,7 +307,7 @@ for VNET Integration, once the Secured Firewall Policy for Internet is enabled, 
 ![image](https://user-images.githubusercontent.com/50022305/172754613-91a13d9b-eef0-4d83-8555-af48b15949c7.png)
 as the route is for 0.0.0.0/0 the traffic to DB is still going over private endpoint and vhub.
 
-
+1. Added FW policy for intneral traffic and with firewall rules in Az FW policy traffic from webapp to db routing through FW, and with custom route table traffic to internet can be routed out directly. (preferred to route over FW, but for some public services could be challenge so need to review this.)
 
 
 
@@ -318,6 +318,9 @@ as the route is for 0.0.0.0/0 the traffic to DB is still going over private endp
 ## Secure SCM
 1. 1. Seucring the SCM site, using RBAC authorization. restricted access ??
 1. 1. 1. https://github.com/projectkudu/kudu/wiki/Accessing-the-kudu-service
+
+## outbound connectivity through Az FW for webapp, considerations issues etc.
+https://docs.microsoft.com/en-ca/azure/app-service/network-secure-outbound-traffic-azure-firewall
 
 
 
