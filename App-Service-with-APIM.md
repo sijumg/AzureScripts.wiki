@@ -302,6 +302,12 @@ for VNET Integration, once the Secured Firewall Policy for Internet is enabled, 
 ![image](https://user-images.githubusercontent.com/50022305/172752287-56563b70-a495-4ee5-ae36-18d80c87933b.png)
 ![image](https://user-images.githubusercontent.com/50022305/172752332-18a2238f-584d-49a4-a7d4-8f052605fbf8.png)
 
+1. A Custom Route table can still be created and attached to the vnet integration subnet and route the traffic out to internet. \
+![image](https://user-images.githubusercontent.com/50022305/172754556-28ee22e5-622f-419e-b12f-3d9bfeaeff94.png)
+![image](https://user-images.githubusercontent.com/50022305/172754613-91a13d9b-eef0-4d83-8555-af48b15949c7.png)
+as the route is for 0.0.0.0/0 the traffic to DB is still going over private endpoint and vhub.
+
+
 
 
 
