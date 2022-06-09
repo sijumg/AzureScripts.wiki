@@ -284,8 +284,23 @@ syntax - @Microsoft.KeyVault(SecretUri=https://abcdef.vault.azure.net/secrets/kv
 
 ![image](https://user-images.githubusercontent.com/50022305/172473380-82b57f0e-02d3-4dcc-9075-0dcca53fccbf.png)
 
+1. Validate Keyvault request and IP
+Validate that requests to key vault use private link
 
 https://docs.microsoft.com/en-us/azure/key-vault/general/private-link-diagnostics#query-the-healthstatus-endpoint-of-the-key-vault
+
+## Securing Webapp Outbound Traffic
+1. Connect VNET Integration Subnet, and Database PE Subnet to vHUB, with Secured FW.
+for VNET Integration, once the Secured Firewall Policy for Internet is enabled, Webapp communication to Internet failed. \
+![image](https://user-images.githubusercontent.com/50022305/172751766-5bf86cb7-7de0-4de5-90ef-e4c3170bf781.png)
+
+1. Created an application FW rule to allow communication to google.com, After which Curl was successful\
+![image](https://user-images.githubusercontent.com/50022305/172751807-b1c740e8-2dd9-4283-868e-e8527b8f669d.png)
+![image](https://user-images.githubusercontent.com/50022305/172751852-56c1aa99-07ef-40e6-8da4-8a90cfd11168.png)
+
+1. Also the curl to myip starts showing the FW ip \
+![image](https://user-images.githubusercontent.com/50022305/172752287-56563b70-a495-4ee5-ae36-18d80c87933b.png)
+![image](https://user-images.githubusercontent.com/50022305/172752332-18a2238f-584d-49a4-a7d4-8f052605fbf8.png)
 
 
 
