@@ -299,15 +299,28 @@ as the route is for 0.0.0.0/0 the traffic to DB is still going over private endp
 1. Added FW policy for intneral traffic and with firewall rules in Az FW policy traffic from webapp to db routing through FW, and with custom route table traffic to internet can be routed out directly. (preferred to route over FW, but for some public services could be challenge so need to review this.)
 
 ## Securing Azure SQL Outbound Traffic, DR Replication and recovery
-1. Create replica for the DB.\
+1. Create replica for the DB same region\
 ![image](https://user-images.githubusercontent.com/50022305/173412152-2c120d0b-4b30-4cb3-97fe-7ee2609f4c63.png)
 To create the replica a server is required in the paired Region.\
 Create a SQL Server to host replica DB\
 ![image](https://user-images.githubusercontent.com/50022305/173412473-60dbddae-0c05-4657-adc6-0729638036cf.png)
 Note it allows to create the replica in same region. Later we see in failover group it does not allow that.\
 ![image](https://user-images.githubusercontent.com/50022305/173412566-80076e6b-6997-47c8-96bd-238e00a29abc.png)
+Replica is created and Tables are replicated
 
-Replica is created and Tables are replicated\
+1. Re-created now in different region\
+created new db server in Dr region, and enabled replica\
+We selected allow azure services to be "No", and then we enabled the replica\
+Went back and checked the allow azuer services and it is still unchecked, However replica is synced and readable\
+![image](https://user-images.githubusercontent.com/50022305/173442862-b99284a8-8b1d-4a51-98b4-999c91e1d863.png)
+Creating a client VM, Created a PE for DR DB, Accessed DB from management studio of VM, and verified that the primary DB is replicating to DR DB. Confirmed Updates in Primary are reaching secondary with this network setting.\
+![image](https://user-images.githubusercontent.com/50022305/173449420-e2fe8c5d-a5c4-4b17-a076-755040013e54.png)
+
+
+
+
+
+
 
 
 
