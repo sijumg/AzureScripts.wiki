@@ -170,80 +170,69 @@ VNET integration is successfully done, and APIM remains accessible.
 1. Created a new webapp and DB using article - \
 https://docs.microsoft.com/en-us/azure/app-service/app-service-web-tutorial-dotnet-sqldatabase
 
-1. Disabling access from Azure services stops connectivity from webapp to db.
+1. Disabling access from Azure services stops connectivity from webapp to db.\
 ![image](https://user-images.githubusercontent.com/50022305/171930125-cb2cd8ec-1eae-4e7d-a015-587b88515e69.png)
 ![image](https://user-images.githubusercontent.com/50022305/171930171-2820b240-e580-4abf-a0c4-1696771e3fe3.png)
 
-1. reenabling access and tested connectivity from kudu
+1. reenabling access and tested connectivity from kudu\
 ![image](https://user-images.githubusercontent.com/50022305/171934515-9bba992e-ea5d-4301-aa17-f2472e597f0f.png)
 
+1. Completely disabling pubic access results in no connectivity from visual studio code as well.\
+![image](https://user-images.githubusercontent.com/50022305/173430654-963f9636-4c30-4ae5-8c7f-019c3c48e79e.png)
+![image](https://user-images.githubusercontent.com/50022305/173430724-d1608b6e-10b8-4fe6-8a5f-f6f6c6475da7.png)
 
-### Enabling VNET integration for Webapp and Private Endpoint for DB
 
-1. Private endpoint for DB
-the subnet used for VNet integration cannot be used, new pe subnet will be required.
+## VNET integration for Webapp with Private Endpoint for DB
+
+1. Private endpoint for DB\
+the subnet used for VNet integration cannot be used, new pe subnet will be required.\
 ![image](https://user-images.githubusercontent.com/50022305/171931777-36043e1f-e305-4c22-baf5-0c49c098b5cb.png)
 
-created new pe in new subnet \
+1. created new pe in new subnet \
 ![image](https://user-images.githubusercontent.com/50022305/171943588-b3e8a647-007b-496a-952c-c49439224540.png)
 ![image](https://user-images.githubusercontent.com/50022305/171943664-501c9ad0-6330-41c8-b140-0c77c6124688.png)
 ![image](https://user-images.githubusercontent.com/50022305/171943700-3805939c-71df-4aa3-83fc-ea18ad296047.png)
 
-Access from Azure resources is still enabled, and webapp to db connectivity is working.
+1. Access from Azure resources is still enabled, and webapp to db connectivity is working.
 when checking from webapp console, the private endpoint shows reachable, but it looks like it is actually contacting over public interface.\
 ![image](https://user-images.githubusercontent.com/50022305/171948492-99ef5db3-a138-4f74-82b9-aedd4f6502aa.png)
 
-Lets test that by disabling public access. \
+1. Lets test that by disabling public access. \
 ![image](https://user-images.githubusercontent.com/50022305/171948642-03f13214-3716-48c2-820c-76d3d9f81611.png)
-
 This breaks the connection in webapp to DB \
-
 ![image](https://user-images.githubusercontent.com/50022305/172212873-7482f3d8-fd7f-4dbd-ae68-e64cbf3d6bba.png)
 
-Another Tool to test dns resolution in webapp, nameresolver.exe
+1. Another Tool to test dns resolution in webapp, nameresolver.exe\
 ![image](https://user-images.githubusercontent.com/50022305/172213007-d3c14203-f700-40ee-a0b5-d5394d34138f.png)
 
-Peered DB and App vnets
+1. Peered DB and App vnets\
 ![image](https://user-images.githubusercontent.com/50022305/172213223-eaaee781-052d-4b8f-8401-ec93a948cb61.png)
 
-DB public access is disabled, private endpoint is created, and the app and db vnet are also peered. still name resolution shows public ip.\
+1. DB public access is disabled, private endpoint is created, and the app and db vnet are also peered. still name resolution shows public ip.\
 Now link the app vnet also to private dns zone.\
 ![image](https://user-images.githubusercontent.com/50022305/172213949-73d7a7bd-2558-452d-a4d2-ee3395b56aea.png)
-
-this breaks the name resolution to public as well.
+This breaks the name resolution to public as well.\
 ![image](https://user-images.githubusercontent.com/50022305/172213516-ef5c8469-2cfc-4ab5-9284-1a56ee5159e5.png)
-
-error message also changed. 
+error message also changed. \
 ![image](https://user-images.githubusercontent.com/50022305/172213881-2aed12fa-f0f3-47d2-b580-6c6dd318f26f.png)
 
-For dns resolution to work we need an entry created in private dns zone. 
-
+1. For dns resolution to work we need an entry created in private dns zone. (This should have happened automatically, however here we had to create it manually)\
 ![image](https://user-images.githubusercontent.com/50022305/172214922-16c27311-652a-4fb6-b62d-87548a9c0a0a.png)
 ![image](https://user-images.githubusercontent.com/50022305/172215040-d829d0e2-b2f9-4ce0-be5b-5913646c1260.png)
-
 Now Name resolution and app works.\
 ![image](https://user-images.githubusercontent.com/50022305/172215166-269d4ec8-956a-41a5-b238-f2d23e05eaab.png)
 ![image](https://user-images.githubusercontent.com/50022305/172215285-6fc857f0-f09b-4658-bc82-46661f63ffd6.png)
 
-Deleted Peering between app-vnet and db-vnet, this broke the tcpping. \
+1. Deleted Peering between app-vnet and db-vnet, this broke the tcpping. \
 ![image](https://user-images.githubusercontent.com/50022305/172232798-f66b6e47-2606-45c7-af0b-0848110721ec.png)
-
 reenabled peering, and removed private dns entry, tcp ping still works on IP. so good to check for troubleshooting.
 
-
-SET command \
+1. SET command \
 ![image](https://user-images.githubusercontent.com/50022305/172238305-f2679309-b7e8-4b41-a8ce-1c67db771eb5.png)
 
-Find IP assigned to Web app, use WEBSITE_PRIVATE_IP vairable \
+1. Find IP assigned to Web app, use WEBSITE_PRIVATE_IP vairable \
 The private IP assigned to an instance is exposed via the environment variable, WEBSITE_PRIVATE_IP. \
 ![image](https://user-images.githubusercontent.com/50022305/172641114-be5f1315-f6f7-4e59-8d60-847a978a9569.png)
-
-
-
-
-
-
-
 
 
 
@@ -317,7 +306,9 @@ Create a SQL Server to host replica DB\
 ![image](https://user-images.githubusercontent.com/50022305/173412473-60dbddae-0c05-4657-adc6-0729638036cf.png)
 Note it allows to create the replica in same region. Later we see in failover group it does not allow that.\
 ![image](https://user-images.githubusercontent.com/50022305/173412566-80076e6b-6997-47c8-96bd-238e00a29abc.png)
-Replica is created and Tables are replicated
+
+Replica is created and Tables are replicated\
+
 
 
 
