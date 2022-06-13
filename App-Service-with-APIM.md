@@ -317,6 +317,11 @@ Creating a client VM, Created a PE for DR DB, Accessed DB from management studio
 ![image](https://user-images.githubusercontent.com/50022305/173449420-e2fe8c5d-a5c4-4b17-a076-755040013e54.png)
 https://user-images.githubusercontent.com/50022305/173449420-e2fe8c5d-a5c4-4b17-a076-755040013e54.png
 
+1. Disabled Public Access, and checking if updates are replicating.
+![image](https://user-images.githubusercontent.com/50022305/173450924-d363f12d-64ae-4298-bf77-3ff5765bd51f.png)
+The updates replicated successfully.
+![image](https://user-images.githubusercontent.com/50022305/173451316-04481e99-5b9e-4647-8fad-ad30a632db39.png)
+
 
 
 
