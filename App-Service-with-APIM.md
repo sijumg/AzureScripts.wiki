@@ -309,6 +309,17 @@ as the route is for 0.0.0.0/0 the traffic to DB is still going over private endp
 
 1. Added FW policy for intneral traffic and with firewall rules in Az FW policy traffic from webapp to db routing through FW, and with custom route table traffic to internet can be routed out directly. (preferred to route over FW, but for some public services could be challenge so need to review this.)
 
+## Securing Azure SQL Outbound Traffic, DR Replication and recovery
+1. Create replica for the DB.\
+![image](https://user-images.githubusercontent.com/50022305/173412152-2c120d0b-4b30-4cb3-97fe-7ee2609f4c63.png)
+To create the replica a server is required in the paired Region.\
+Create a SQL Server to host replica DB\
+![image](https://user-images.githubusercontent.com/50022305/173412473-60dbddae-0c05-4657-adc6-0729638036cf.png)
+Note it allows to create the replica in same region. Later we see in failover group it does not allow that.\
+![image](https://user-images.githubusercontent.com/50022305/173412566-80076e6b-6997-47c8-96bd-238e00a29abc.png)
+Replica is created and Tables are replicated
+
+
 
 
 
