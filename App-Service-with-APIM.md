@@ -316,7 +316,7 @@ Went back and checked the allow azuer services and it is still unchecked, Howeve
 Creating a client VM, Created a PE for DR DB, Accessed DB from management studio of VM, and verified that the primary DB is replicating to DR DB. Confirmed Updates in Primary are reaching secondary with this network setting.\
 ![image](https://user-images.githubusercontent.com/50022305/173449420-e2fe8c5d-a5c4-4b17-a076-755040013e54.png)
 
-[[https://user-images.githubusercontent.com/50022305/173449420-e2fe8c5d-a5c4-4b17-a076-755040013e54.png|alt=octocat]]
+[[https://user-images.githubusercontent.com/50022305/173449420-e2fe8c5d-a5c4-4b17-a076-755040013e54.png]]
 
 
 
