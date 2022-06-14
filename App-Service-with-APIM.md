@@ -359,6 +359,9 @@ GO
 
 1. Failover back to primary one, to verify if manual update is replicated.
 
+![image](https://user-images.githubusercontent.com/50022305/173486023-63dcd74a-9702-4fc7-aa26-784f4306e1a5.png)
+
+
 
 
 
@@ -377,6 +380,7 @@ GO
 
 ## outbound connectivity through Az FW for webapp, considerations issues etc.
 https://docs.microsoft.com/en-ca/azure/app-service/network-secure-outbound-traffic-azure-firewall
+https://docs.microsoft.com/en-us/azure/azure-sql/database/auto-failover-group-configure-sql-db?view=azuresql&tabs=azure-portal&pivots=azure-sql-single-db
 
 
 
