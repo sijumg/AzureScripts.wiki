@@ -299,6 +299,7 @@ as the route is for 0.0.0.0/0 the traffic to DB is still going over private endp
 1. Added FW policy for intneral traffic and with firewall rules in Az FW policy traffic from webapp to db routing through FW, and with custom route table traffic to internet can be routed out directly. (preferred to route over FW, but for some public services could be challenge so need to review this.)
 
 ## Securing Azure SQL Outbound Traffic, DR Replication and recovery
+### Testing geo-replication and effect of DB firewall
 1. Create replica for the DB same region\
 ![image](https://user-images.githubusercontent.com/50022305/173412152-2c120d0b-4b30-4cb3-97fe-7ee2609f4c63.png)
 To create the replica a server is required in the paired Region.\
@@ -321,6 +322,36 @@ https://user-images.githubusercontent.com/50022305/173449420-e2fe8c5d-a5c4-4b17-
 ![image](https://user-images.githubusercontent.com/50022305/173450924-d363f12d-64ae-4298-bf77-3ff5765bd51f.png)
 The updates replicated successfully.
 ![image](https://user-images.githubusercontent.com/50022305/173451316-04481e99-5b9e-4647-8fad-ad30a632db39.png)
+
+1. Enabled Outbound restriction at DR DB Server. Still the replication is working that is expected.\
+![image](https://user-images.githubusercontent.com/50022305/173476366-f0d8cd91-2d71-465e-a6af-593503c58d2f.png)
+
+1. Enabled Outbound restriction on Primary DB Server, again the same result. so to conclude the geo-replication works in background and does not look a the fw rules or restrictions and server level.\
+
+### Testing Failovers
+1. Test failover with all restricted Fw settings.\
+Primary DB - Public Access disabled, PE enabled and Outbound network restriction enabled.\
+Secondary DB - same as above\
+Both Secondary DB started Failover\
+![image](https://user-images.githubusercontent.com/50022305/173482808-67fd5c27-5265-4b19-ac1c-b02962c1f4e6.png)
+
+1. Failover successful. Now used management studio and created a manual entry in SQL, using Insert command. \
+
+```
+USE [DotNetAppSqlDb_db]
+GO
+
+INSERT INTO [dbo].[Todoes]
+           ([Description]
+           ,[CreatedDate])
+     VALUES
+           ('manual update', '2022-06-14 00:00:00.000')
+GO
+```
+![image](https://user-images.githubusercontent.com/50022305/173485491-173cffdc-4d26-4563-928a-799d36e194b3.png)
+
+1. Failover back to primary one, to verify if manual update is replicated.
+
 
 
 
