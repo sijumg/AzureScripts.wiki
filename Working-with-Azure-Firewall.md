@@ -34,14 +34,12 @@ Location       Name                          ProvisioningState    ResourceGroup 
 canadacentral       -azfwpolicy-canadacentral  Succeeded            -vnethub-canadacentral  Deny
 ```
 
-Command to add a Network rule Collection named "filter_collection", with a Network rule, again named , in rule collection group named = RCG-1
+Command to add a Network rule Collection named **"filter_collection"**, with a Network rule named **network_rule** , in rule collection group named = **RCG-1**
 ```
 az network firewall policy rule-collection-group collection add-filter-collection -g $rg --policy-name labfwpolicy --rule-collection-group-name RCG-1 --name filter_collection --action Allow --rule-name network_rule --rule-type NetworkRule --description "test" --destination-addresses "202.120.36.15" --source-addresses "202.120.36.13" "202.120.36.14" --destination-ports 12003 12004 --ip-protocols TCP UDP --collection-priority 11002
 ```
 Output\
 ![image](https://user-images.githubusercontent.com/50022305/179135612-feaa5129-d0d0-4169-90d7-98940a697d92.png)
-
-
 
 _**Note: A rule collection could be moved from one rule collection group to another rule collection group.**_
 ![image](https://user-images.githubusercontent.com/50022305/179136825-ba0f7191-b8e1-4ed2-9455-ce3019818aa0.png)
