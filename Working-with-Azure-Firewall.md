@@ -80,5 +80,14 @@ NC2     200         FirewallPolicyFilterRuleCollection
 NC1     50000       FirewallPolicyFilterRuleCollection
 ```
 
+## az network firewall policy rule-collection-group collection rule
+### add - Add a new Rule named networkrule22, in a Rule collection named NC2, in a rule collection group called RCG-1
+```
+az network firewall policy rule-collection-group collection rule add --collection-name NC2 --name networkrule22  --policy-name labfwpolicy --rcg-name RCG-1 --resource-group $rg --rule-type NetworkRule --description "test" --destination-addresses "202.120.36.14" --source-addresses "202.120.36.13" "202.120.36.14" --destination-ports 12003 12004 --ip-protocols TCP UDP
+```
+![image](https://user-images.githubusercontent.com/50022305/179145278-6f050402-31d0-427d-a10d-2dd3adb38833.png)
+
+![image](https://user-images.githubusercontent.com/50022305/179145088-ddf7fa3d-b22a-4cd0-9d17-187ee57b967c.png)
+
 
 ***Unable to find command to retrieve IP of firewall.
