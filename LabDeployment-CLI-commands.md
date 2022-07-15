@@ -54,16 +54,31 @@ az network vhub route-table route list --name defaultroutetable --resource-group
 ## Deploy vWAN+vHUB+Secured with FW.
 rg=1-a386d585-playground-sandbox
 
+Create vWAN, Takes 1 min\
 az network vwan create --name lab-vwan --resource-group $rg
 
+Automate Below\
+```
+cloud@Azure:~$ az network vwan create --name lab-vwan --resource-group $rg
+The command requires the extension virtual-wan. Do you want to install it now? The command will continue to run after the extension is installed. (Y/n): Y
+```
+Create vHub, Takes 3 mins
 az network vhub create --address-prefix 10.204.4.0/23 --name lab-vhub --resource-group $rg --vwan lab-vwan
 
 
-Firewall Policy\
+Firewall Policy, takes 1 min\
 az network firewall policy create --name labfwpolicy --resource-group $rg --sku Premium
 
+Automate Below\
+```
+cloud@Azure:~$ az network firewall policy create --name labfwpolicy --resource-group $rg --sku Premium
+The command requires the extension azure-firewall. Do you want to install it now? The command will continue to run after the extension is installed. (Y/n): Y
+```
 
-FW deployment\
+
+FW deployment, takes 7.44\
 az network firewall create -g $rg -n labfirewall --sku AZFW_Hub --tier Premium --virtual-hub lab-vhub --public-ip-count 3 --firewall-policy labfwpolicy
+
+
 
 az network vhub connection create -n dbtohub --vhub-name lab-vhub -g $rg --remote-vnet vnet-db
