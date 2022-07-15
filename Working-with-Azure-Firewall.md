@@ -34,7 +34,13 @@ Location       Name                          ProvisioningState    ResourceGroup 
 canadacentral       -azfwpolicy-canadacentral  Succeeded            -vnethub-canadacentral  Deny
 ```
 
+
+## az network firewall policy rule-collection-group collection
+### add-filter-collection
+
 Command to add a Network rule Collection named **"filter_collection"**, with a Network rule named **network_rule** , in rule collection group named = **RCG-1**
+
+**add-filter-collection can be used for Network rule and Application rule.**
 ```
 az network firewall policy rule-collection-group collection add-filter-collection -g $rg --policy-name labfwpolicy --rule-collection-group-name RCG-1 --name filter_collection --action Allow --rule-name network_rule --rule-type NetworkRule --description "test" --destination-addresses "202.120.36.15" --source-addresses "202.120.36.13" "202.120.36.14" --destination-ports 12003 12004 --ip-protocols TCP UDP --collection-priority 11002
 ```
@@ -44,4 +50,24 @@ Output\
 _**Note: A rule collection could be moved from one rule collection group to another rule collection group.**_
 ![image](https://user-images.githubusercontent.com/50022305/179136825-ba0f7191-b8e1-4ed2-9455-ce3019818aa0.png)
 
+_**Same filter_collection network rule collection can be created under multiple rule collection group.**_
+![image](https://user-images.githubusercontent.com/50022305/179140435-fb99f0c1-daeb-4380-a60b-1b2770dd778d.png)
 
+### add-nat-collection
+```
+cloud@Azure:~$ az network firewall policy rule-collection-group collection add-nat-collection -n nat_collection --collection-priority 100 --policy-name labfwpolicy -g $rg --rule-collection-group-name RCG-1 --action DNAT --rule-name network_rule --description "test" --destination-addresses "20.225.180.168" --source-addresses "202.120.36.13" "202.120.36.14" --translated-address 128.1.1.1 --translated-port 1234 --destination-ports 12000 --ip-protocols TCP UDP
+```
+
+
+### list
+```
+cloud@Azure:~$ az network firewall policy rule-collection-group collection list --policy-name labfwpolicy --rcg-name RCG-1 --resource-group $rg --output table
+Command group 'network firewall policy rule-collection-group collection' is in preview and under development. Reference and support levels: https://aka.ms/CLI_refstatus
+Name    Priority    RuleCollectionType
+------  ----------  ----------------------------------
+NC2     200         FirewallPolicyFilterRuleCollection
+NC1     50000       FirewallPolicyFilterRuleCollection
+```
+
+
+***Unable to find command to retrieve IP of firewall.
