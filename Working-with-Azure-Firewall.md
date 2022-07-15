@@ -33,6 +33,17 @@ Location       Name                          ProvisioningState    ResourceGroup 
 -------------  ----------------------------  -------------------  -------------------------  -----------------
 canadacentral       -azfwpolicy-canadacentral  Succeeded            -vnethub-canadacentral  Deny
 ```
+## az network firewall policy rule-collection-group
+
+### List
+```
+cloud@Azure:~$ az network firewall policy rule-collection-group list --policy-name labfwpolicy --resource-group $rg --output table
+Command group 'network firewall policy rule-collection-group' is in preview and under development. Reference and support levels: https://aka.ms/CLI_refstatus
+Location        Name    Priority    ProvisioningState    ResourceGroup
+--------------  ------  ----------  -------------------  -----------------------------
+southcentralus  RCG-1   100         Succeeded            1-fae6f782-playground-sandbox
+southcentralus  RCG-2   200         Succeeded            1-fae6f782-playground-sandbox
+```
 
 
 ## az network firewall policy rule-collection-group collection
