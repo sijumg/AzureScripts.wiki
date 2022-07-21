@@ -45,6 +45,10 @@ southcentralus  RCG-1   100         Succeeded            1-fae6f782-playground-s
 southcentralus  RCG-2   200         Succeeded            1-fae6f782-playground-sandbox
 ```
 
+### Create
+```
+az network firewall policy rule-collection-group create --name RCG1 --policy-name labfwpolicy --priority 100 --resource-group $rg
+```
 
 ## az network firewall policy rule-collection-group collection
 ### add-filter-collection
@@ -67,6 +71,10 @@ _**Same filter_collection network rule collection can be created under multiple 
 ### add-nat-collection
 ```
 cloud@Azure:~$ az network firewall policy rule-collection-group collection add-nat-collection -n nat_collection --collection-priority 100 --policy-name labfwpolicy -g $rg --rule-collection-group-name RCG-1 --action DNAT --rule-name network_rule --description "test" --destination-addresses "20.225.180.168" --source-addresses "202.120.36.13" "202.120.36.14" --translated-address 128.1.1.1 --translated-port 1234 --destination-ports 12000 --ip-protocols TCP UDP
+
+az network firewall policy rule-collection-group collection add-nat-collection -n nat_collection --collection-priority 100 --policy-name labfwpolicy -g $rg --rule-collection-group-name RCG1 --action DNAT --rule-name network_rule --description "rdp" --destination-addresses "20.231.67.109" --source-addresses "*" --translated-address 10.204.53.4 --translated-port 3389 --destination-ports 3389 --ip-protocols TCP
+
+
 ```
 
 
