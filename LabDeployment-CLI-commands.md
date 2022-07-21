@@ -4,17 +4,16 @@
 rg=vwan-network
 location=eastus
 
-az network vnet create -g $rg -n vnet-app --address-prefix 10.204.53.0/24 \
-    --subnet-name snet-app --subnet-prefix 10.204.53.0/27 
+az network vnet create -g $rg -n vnet-app --address-prefix 10.204.53.0/24 --subnet-name snet-app --subnet-prefix 10.204.53.0/27 
 
-az network vnet create -g $rg -n vnet-app --address-prefix 10.204.53.0/24 \
-    --subnet-name snet-app --subnet-prefix 10.204.53.32/27 
+az network vnet create -g $rg -n vnet-pe --address-prefix 10.204.2.0/24 --subnet-name snet-app --subnet-prefix 10.204.2.0/24
 
-az network vnet create -g $rg -n vnet-db --address-prefix 10.204.20.0/24 \
-    --subnet-name snet-db --subnet-prefix 10.204.20.0/27 
+az network vnet create -g $rg -n vnet-app --address-prefix 10.204.53.0/24 --subnet-name snet-app --subnet-prefix 10.204.53.32/27 
 
-az network vnet create -g $rg -n vnet-db --address-prefix 10.204.20.0/24 \
-    --subnet-name snet-pe-db --subnet-prefix 10.204.20.32/27 
+az network vnet create -g $rg -n vnet-db --address-prefix 10.204.20.0/24 --subnet-name snet-db --subnet-prefix 10.204.20.0/27 
+
+az network vnet create -g $rg -n vnet-db --address-prefix 10.204.20.0/24 --subnet-name snet-pe-db --subnet-prefix 10.204.20.32/27 
+
 10.204.20.32
 
 ## Vritual Machine
@@ -36,12 +35,14 @@ az vm create \
   --name vm2 \
   --image Win2019Datacenter \
   --public-ip-address "" \
-  --subnet snet-db \
-  --vnet-name vnet-sap-qa \
+  --subnet snet-app \
+  --vnet-name vnet-app \
   --location $location \
   --admin-username mpnadmin \
   --admin-password Pa$$w0rd1234 \
   --no-wait
+
+
 
 
 
@@ -81,6 +82,14 @@ The command requires the extension azure-firewall. Do you want to install it now
 FW deployment, takes 7.44\
 az network firewall create -g $rg -n labfirewall --sku AZFW_Hub --tier Premium --virtual-hub lab-vhub --public-ip-count 3 --firewall-policy labfwpolicy
 
+az network vnet create -g $rg -n vnet-app --address-prefix 10.204.53.0/24 --subnet-name snet-app --subnet-prefix 10.204.53.0/27 
 
+az network vnet create -g $rg -n vnet-pe --address-prefix 10.204.2.0/24 --subnet-name snet-app --subnet-prefix 10.204.2.0/24
 
-az network vhub connection create -n dbtohub --vhub-name lab-vhub -g $rg --remote-vnet vnet-db
+az network vhub connection create -n apptohub --vhub-name lab-vhub -g $rg --remote-vnet vnet-app
+
+az network vhub connection create -n petohub --vhub-name lab-vhub -g $rg --remote-vnet vnet-pe
+
+az network firewall policy rule-collection-group create --name RCG1 --policy-name labfwpolicy --priority 100 --resource-group $rg
+
+az network firewall policy rule-collection-group collection add-nat-collection -n nat_collection --collection-priority 100 --policy-name labfwpolicy -g $rg --rule-collection-group-name RCG1 --action DNAT --rule-name network_rule --description "rdp" --destination-addresses "20.231.67.109" --source-addresses "*" --translated-address 10.204.53.4 --translated-port 3389 --destination-ports 3389 --ip-protocols TCP
