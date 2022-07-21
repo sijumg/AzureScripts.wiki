@@ -6,6 +6,8 @@ location=eastus
 
 az network vnet create -g $rg -n vnet-app --address-prefix 10.204.53.0/24 --subnet-name snet-app --subnet-prefix 10.204.53.0/27 
 
+az network vnet create -g $rg -n vnet-db --address-prefix 10.204.54.0/24 --subnet-name snet-db --subnet-prefix 10.204.54.0/27 
+
 az network vnet create -g $rg -n vnet-pe --address-prefix 10.204.2.0/24 --subnet-name snet-app --subnet-prefix 10.204.2.0/24
 
 az network vnet create -g $rg -n vnet-app --address-prefix 10.204.53.0/24 --subnet-name snet-app --subnet-prefix 10.204.53.32/27 
@@ -86,9 +88,13 @@ az network vnet create -g $rg -n vnet-app --address-prefix 10.204.53.0/24 --subn
 
 az network vnet create -g $rg -n vnet-pe --address-prefix 10.204.2.0/24 --subnet-name snet-app --subnet-prefix 10.204.2.0/24
 
+az network vnet create -g $rg -n vnet-db --address-prefix 10.204.54.0/24 --subnet-name snet-db --subnet-prefix 10.204.54.0/27 
+
 az network vhub connection create -n apptohub --vhub-name lab-vhub -g $rg --remote-vnet vnet-app
 
 az network vhub connection create -n petohub --vhub-name lab-vhub -g $rg --remote-vnet vnet-pe
+
+az network vhub connection create -n dbtohub --vhub-name lab-vhub -g $rg --remote-vnet vnet-db
 
 az network firewall policy rule-collection-group create --name RCG1 --policy-name labfwpolicy --priority 100 --resource-group $rg
 
