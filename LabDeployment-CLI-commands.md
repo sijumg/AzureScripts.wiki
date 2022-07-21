@@ -54,6 +54,8 @@ az network vhub route-table route list --name defaultroutetable --resource-group
 ## Deploy vWAN+vHUB+Secured with FW.
 rg=1-a386d585-playground-sandbox
 
+Run 'az config set extension.use_dynamic_install=yes_without_prompt' to allow installing extensions without prompt
+
 Create vWAN, Takes 1 min\
 az network vwan create --name lab-vwan --resource-group $rg
 
