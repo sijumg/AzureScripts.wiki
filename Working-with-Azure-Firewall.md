@@ -99,3 +99,20 @@ az network firewall policy rule-collection-group collection rule add --collectio
 
 
 ***Unable to find command to retrieve IP of firewall.
+
+
+### Add an Application rule to an existing rule collection in an existing rule collection Group
+
+
+
+az network firewall policy rule-collection-group collection rule add --collection-name application1-app-rule-collection 
+--name application1-app-rules-all 
+--policy-name azfwpolicy-canadacentral 
+--rcg-name application1-rule-collection-group 
+--resource-group vnethub-canadacentral 
+--rule-type ApplicationRule 
+--description "application1 app rules all" 
+--target-fqdns email-smtp.us-east-1.amazonaws.com fcm.googleapis.com apis.google.com appleid.apple.com  
+--protocols Https=443 
+--source-addresses "10.104.40.0/27" "10.104.40.32/27" 
+--debug
