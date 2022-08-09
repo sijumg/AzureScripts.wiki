@@ -257,7 +257,81 @@ cloud@Azure:~/clouddrive/mytest$ cat terraform.tfstate
 ```
 </details>
 
+### move state file to storage account
 
+<details>
+  <summary>create a new storage account and container to store tfstate file</summary>
+
+vi create-storage.sh
+
+```
+RESOURCE_GROUP_NAME=1-1b39eda0-playground-sandbox
+STORAGE_ACCOUNT_NAME=tfstate$RANDOM
+CONTAINER_NAME=tfstate
+# Create resource group
+az group create --name $RESOURCE_GROUP_NAME --location southcentralus
+# Create storage account
+az storage account create --resource-group $RESOURCE_GROUP_NAME --name $STORAGE_ACCOUNT_NAME --sku Standard_LRS --encryption-services blob
+# Create blob container
+az storage container create --name $CONTAINER_NAME --account-name $STORAGE_ACCOUNT_NAME
+```
+sh create-storage.sh
+
+</details>
+
+<details>
+  <summary>create backend.tf file</summary>
+```
+$ cat backend.tf 
+terraform {
+    backend "azurerm" {
+        resource_group_name  = "1-1b39eda0-playground-sandbox"
+        storage_account_name = "tfstate14498"
+        container_name       = "tfstate"
+        key                  = "terraform.tfstate"
+    }
+}
+```
+</details>
+
+<details>
+  <summary>terraform init and reinitialize</summary>
+```
+PS C:\Data\Work\TBS\Cloud\Tru\Deployments\IAC\mytest> terraform init --reconfigure
+
+Initializing the backend...
+Acquiring state lock. This may take a few moments...
+Do you want to copy existing state to the new backend?
+  Pre-existing state was found while migrating the previous "local" backend to the
+  newly configured "azurerm" backend. No existing state was found in the newly
+  configured "azurerm" backend. Do you want to copy this state to the new "azurerm"
+  backend? Enter "yes" to copy and "no" to start with an empty state.
+
+  Enter a value: yes
+
+Releasing state lock. This may take a few moments...
+
+Successfully configured the backend "azurerm"! Terraform will automatically
+use this backend unless the backend configuration changes.
+
+Initializing provider plugins...
+- Reusing previous version of hashicorp/azurerm from the dependency lock file
+- Using previously-installed hashicorp/azurerm v3.17.0
+
+Terraform has been successfully initialized!
+
+You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
+PS C:\Data\Work\TBS\Cloud\Tru\Deployments\IAC\mytest> 
+```
+We can see the state file in storage account now. 
+
+</details>
 
 
 
