@@ -3,7 +3,10 @@ Install Terraform version on Windows - version 1.2.6 - basically download an put
 Install Terraform Extension for Visual Studio Code, Azure Terraform from Microsoft.\
 With ACG sandbox resource group is already created, so use the same name in main.tf and also the rg needs to be imported to terraform tfstate file.
 
-First create main.tf file.
+### Creating IP Group in an existing Resource Group
+Variables not used here
+<details>
+  <summary>First create main.tf file</summary>
 
 ```provider "azurerm" {
   features { }
@@ -27,9 +30,12 @@ resource "azurerm_ip_group" "example" {
   }
 }
 ```
+</details>
 
-Variables not used here\
-Next ran terraform init, terraform plan
+
+Next ran terraform init, terraform plan & terraform apply
+<details>
+  <summary>terraform plan</summary>
 
 ```
 cloud@Azure:~/clouddrive/mytest$ terraform plan
@@ -71,8 +77,13 @@ Changes to Outputs:
 
 Note: You didn't use the -out option to save this plan, so Terraform can't guarantee to take exactly these actions if you run "terraform apply" now.
 ```
+</details>
+
 
 Terraform Apply gives error that rg exists, so to fix that terraform import was done.
+<details>
+  <summary>terraform apply</summary>
+
 ```
 cloud@Azure:~/clouddrive/mytest$ terraform apply
 
@@ -124,8 +135,12 @@ azurerm_resource_group.example: Creating...
 │    6: resource "azurerm_resource_group" "example" {
 
 ```
+</details>
 
-terraform import
+Since rg already exists it needs to be imported first using terraform import
+<details>
+  <summary>terraform import</summary>
+
 ```
 cloud@Azure:~/clouddrive/mytest$ terraform import azurerm_resource_group.example /subscriptions/964df7ca-3ba4-48b6-a695-1ed9db5723f8/resourceGroups/1-8fb15544-playground-sandbox
 azurerm_resource_group.example: Importing from ID "/subscriptions/964df7ca-3ba4-48b6-a695-1ed9db5723f8/resourceGroups/1-8fb15544-playground-sandbox"...
@@ -138,8 +153,12 @@ Import successful!
 The resources that were imported are shown above. These resources are now in
 your Terraform state and will henceforth be managed by Terraform.
 ```
+</details>
 
 After this ran terraform apply again and this created the IP group
+<details>
+  <summary>terraform apply again</summary>
+
 ```
 cloud@Azure:~/clouddrive/mytest$ terraform apply
 azurerm_resource_group.example: Refreshing state... [id=/subscriptions/964df7ca-3ba4-48b6-a695-1ed9db5723f8/resourceGroups/1-8fb15544-playground-sandbox]
@@ -186,7 +205,12 @@ Outputs:
 
 ip_group_name = "example1-ipgroup"
 ```
+</details>
+
 State file after import 
+<details>
+  <summary>terraform state file</summary>
+
 ```
 cloud@Azure:~/clouddrive/mytest$ cat terraform.tfstate
 {
@@ -231,6 +255,7 @@ cloud@Azure:~/clouddrive/mytest$ cat terraform.tfstate
   ]
 }
 ```
+</details>
 
 
 
