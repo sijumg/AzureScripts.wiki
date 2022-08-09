@@ -281,6 +281,7 @@ sh create-storage.sh
 
 <details>
   <summary>create backend.tf file</summary>
+
 ```
 $ cat backend.tf 
 terraform {
@@ -296,6 +297,7 @@ terraform {
 
 <details>
   <summary>terraform init and reinitialize</summary>
+
 ```
 PS C:\Data\Work\TBS\Cloud\Tru\Deployments\IAC\mytest> terraform init --reconfigure
 
