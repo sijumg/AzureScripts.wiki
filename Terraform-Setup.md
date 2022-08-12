@@ -337,7 +337,7 @@ We can see the state file in storage account now.
 
 ### Working with Azure pipelines
 <details>
-  <summary>Azure Pipelines Code without Variables and working code </summary>
+  <summary>1 Azure Pipelines Code without Variables and working code </summary>
 
 ```
 trigger:
