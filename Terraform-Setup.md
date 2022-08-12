@@ -3,7 +3,8 @@ Install Terraform version on Windows - version 1.2.6 - basically download an put
 Install Terraform Extension for Visual Studio Code, Azure Terraform from Microsoft.\
 With ACG sandbox resource group is already created, so use the same name in main.tf and also the rg needs to be imported to terraform tfstate file.
 
-### Creating IP Group in an existing Resource Group
+## Creating IP Group in an existing Resource Group 
+### Running it locally with azure cli and bash
 Variables not used here
 <details>
   <summary>First create main.tf file</summary>
@@ -335,9 +336,10 @@ We can see the state file in storage account now.
 
 </details>
 
-### Working with Azure pipelines
+## Working with Azure pipelines
+### Azure Pipelines First Code without any variables and basic code
 <details>
-  <summary>1 Azure Pipelines Code without Variables and working code </summary>
+  <summary> ##1 Azure Pipelines Code without Variables and working code </summary>
 
 ```
 trigger:
