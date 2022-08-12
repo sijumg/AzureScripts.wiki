@@ -335,7 +335,160 @@ We can see the state file in storage account now.
 
 </details>
 
+### Working with Azure pipelines
+<details>
+  <summary>Azure Pipelines Code without Variables and working code </summary>
 
+```
+trigger:
+  - none
+
+pool:
+  vmImage: ubuntu-latest
+
+stages:
+  - stage: 'validate'
+    displayName: 'stage - validate'
+    jobs:
+      - job: 'Jobinstall'
+        displayName: 'job - install'
+        steps:
+          - bash: sudo apt-get install unzip -qy
+            displayName: 'Install unzip'
+            name: 'install_unzip'
+          - task: Cache@2
+            displayName: 'Get tf cache'
+            inputs:
+               key: terraform | $(Agent.OS) | "$(Build.BuildNumber)" | "$(Build.SourceVersion)" | "$(Build.BuildNumber)"
+               path: 'firsttest'
+          - task: TerraformInstaller@0
+            inputs:
+              terraformVersion: 'latest'
+          - task: TerraformCLI@0
+            displayName: 'terraform init'
+            inputs:
+              command: 'init'
+              backendType: 'azurerm'
+              backendServiceArm: 'sp-ado-terraform'
+              backendAzureRmResourceGroupName: 'ado-tfstate'
+              backendAzureRmStorageAccountName: 'tfstate7828'
+              backendAzureRmContainerName: 'tfstate'
+              backendAzureRmKey: 'terraformtest1.tfstate'
+              workingDirectory: 'firsttest'
+              allowTelemetryCollection: true
+            
+          - task: TerraformCLI@0
+            displayName: 'terraform plan'
+            inputs:
+                  command: 'plan'
+                  environmentServiceName: 'sp-ado-terraform'
+                  allowTelemetryCollection: true
+                  workingDirectory: 'firsttest'
+                  commandOptions: '-out=tfplan'
+
+             
+  
+  - stage: 'deploy'
+    displayName: 'stage - deploy'
+    jobs:
+    - deployment: deploy_terraformtest
+      displayName: 'job - deploy'
+      continueOnError: false
+      environment: 'dev'
+      strategy:
+       runOnce:
+        deploy:
+          steps:
+            - checkout: none
+            - bash: sudo apt-get install unzip -qy
+              displayName: 'Install unzip'
+              name: 'install_unzip'
+            - task: Cache@2
+              displayName: 'Get tf cache'
+              inputs:
+               key: terraform | $(Agent.OS) | "$(Build.BuildNumber)" | "$(Build.SourceVersion)" | "$(Build.BuildNumber)"
+               path: 'firsttest'
+            - task: TerraformInstaller@0
+              displayName: 'install'
+              inputs:
+                terraformVersion: 'latest'
+
+            - task: TerraformCLI@0
+              displayName: 'terraform apply'
+              inputs:
+                command: 'apply'
+                environmentServiceName: 'sp-ado-terraform'
+                allowTelemetryCollection: true
+                commandOptions: 'tfplan'
+                workingDirectory: 'firsttest'
+```
+
+</details>
+
+<details>
+  <summary>Terraform files </summary>
+main.tf
+
+```
+provider "azurerm" {
+  features { }
+  }
+
+resource "azurerm_resource_group" "example" {
+  name     = "rg-ado-firsttest"
+  location = "canadacentral"
+}
+
+resource "azurerm_ip_group" "example" {
+  name                = "example1-ipgroup"
+  location            = azurerm_resource_group.example.location
+  resource_group_name = azurerm_resource_group.example.name
+
+  cidrs = ["192.168.0.1", "172.16.240.0/20", "10.48.0.0/12"]
+
+  tags = {
+    environment = "Production"
+  }
+}
+```
+
+ado-backend.tf
+
+```
+#-----------------------------------------
+#Empty backend for Azure DevOps pipelines
+#-----------------------------------------
+ terraform {
+  backend "azurerm" {
+      source = "hashicorp/azurerm"
+    #  version = "=2.98.0"
+  }
+ }
+```
+
+</details>
+
+
+<details>
+  <summary>Learning from above code </summary>
+
+* did not use any variables
+* provided backend informatio in azure pipelines directly, under inputs
+* added the unzip install and cache@2 by looking at other SAP code, looks like cache@2 helps in keeping the tfplan available between stages, need to validate this.
+* Needed to provide workingDirectory: 'firsttest', for the code to work, else below type error comes 
+* WorkingDirectory is where the terraform looks for the tf files and other inputs.
+* commandOptions: '-out=tfplan' this enables to store tfplan to be used with apply.
+* ado-backend.tf specified to use the azurerm backend and storage account else it was executing with local backend and complaining in next run, in SAP code this is commented out and always need to be updated before pipeline run.
+
+```
+/opt/hostedtoolcache/terraform/1.2.7/x64/terraform version
+##[error]Error: There was an error when attempting to execute the process '/opt/hostedtoolcache/terraform/1.2.7/x64/terraform'. This may indicate the process failed to start. Error: spawn /opt/hostedtoolcache/terraform/1.2.7/x64/terraform ENOENT
+##[error]Error: There was an error when attempting to execute the process '/opt/hostedtoolcache/terraform/1.2.7/x64/terraform'. This may indicate the process failed to start. Error: spawn /opt/hostedtoolcache/terraform/1.2.7/x64/terraform ENOENT
+Finishing: terraform init
+```
+
+
+</details>
 
 
 
