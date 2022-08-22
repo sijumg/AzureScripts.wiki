@@ -492,5 +492,47 @@ Finishing: terraform init
 
 </details>
 
+## Creating resources in multiple subscriptions
+Add a provider.tf file which has alias for other subscriptions and subscription id.\
+use the provider = azurerm.(alias) in the resource or module.\
 
+the service principal did not have rights on mgmt subscription, so gave below error in the terraform plan
+
+<details>
+  <summary>service principal authorization error </summary>
+
+```
+Terraform v1.2.7
+on linux_amd64
++ provider registry.terraform.io/hashicorp/azurerm v3.18.0
+/opt/hostedtoolcache/terraform/1.2.7/x64/terraform plan -var-file=../tfvars/qa/qa.tfvars -out=tfplan
+azurerm_resource_group.db_rg: Refreshing state... [id=/subscriptions/xxxxxxxxxxxxxxxxxxxxxxxxxxxxx/resourceGroups/rg-ecomm-qa-db]
+module.appsvc_module.data.azurerm_log_analytics_workspace.example: Reading...
+azurerm_resource_group.app_rg: Refreshing state... [id=/subscriptions/xxxxxxxxxxxxxxxxxxxxxxxxxxxxx/resourceGroups/rg-ecomm-qa-app]
+module.appsvc_module.azurerm_service_plan.main: Refreshing state... [id=/subscriptions/xxxxxxxxxxxxxxxxxxxxxxxxxxxxx2/resourceGroups/rg-ecomm-qa-app/providers/Microsoft.Web/serverfarms/plan-ecomm-qa]
+module.appsvc_module.data.azurerm_log_analytics_workspace.example: Read complete after 0s [id=/subscriptions/xxxxxxxxxxxxxxxxxxxxxxxxxxxxx/resourceGroups/msg-app-db/providers/Microsoft.OperationalInsights/workspaces/test-law]
+╷
+│ Error: Unable to list provider registration status, it is possible that this is due to invalid credentials or the service principal does not have permission to use the Resource Manager API, Azure error: resources.ProvidersClient#List: Failure responding to request: StatusCode=403 -- Original Error: autorest/azure: Service returned an error. Status=403 Code="AuthorizationFailed" Message="The client 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxx' with object id 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxx4' does not have authorization to perform action 'Microsoft.Resources/subscriptions/providers/read' over scope '/subscriptions/xxxxxxxxxxxxxxxxxxxxxxxxxxxxx' or the scope is invalid. If access was recently granted, please refresh your credentials."
+│ 
+│   with provider["registry.terraform.io/hashicorp/azurerm"].mgmt,
+│   on provider.tf line 19, in provider "azurerm":
+│   19: provider "azurerm" {
+│ 
+╵
+##[error]Terraform command 'plan' failed with exit code '1'.
+##[error]╷
+│ Error: Unable to list provider registration status, it is possible that this is due to invalid credentials or the service principal does not have permission to use the Resource Manager API, Azure error: resources.ProvidersClient#List: Failure responding to request: StatusCode=403 -- Original Error: autorest/azure: Service returned an error. Status=403 Code="AuthorizationFailed" Message="The client 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxx' with object id 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxx' does not have authorization to perform action 'Microsoft.Resources/subscriptions/providers/read' over scope '/subscriptions/exxxxxxxxxxxxxxxxxxxxxxxxxxxxx' or the scope is invalid. If access was recently granted, please refresh your credentials."
+│ 
+│   with provider["registry.terraform.io/hashicorp/azurerm"].mgmt,
+│   on provider.tf line 19, in provider "azurerm":
+│   19: provider "azurerm" {
+│ 
+╵
+
+Finishing: Run terraform plan
+```
+
+
+
+</details>
 
