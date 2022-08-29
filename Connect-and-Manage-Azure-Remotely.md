@@ -59,3 +59,19 @@ az account set --subscription "CA-name of your subscription"
 az group list - verify with this
 ```
 
+
+using Rest Methods. 
+
+PS C:\Users\siju.manalikatil> $token = Get-AzAccessToken
+PS C:\Users\siju.manalikatil> $SubscriptionId = "xxxxxx"
+PS C:\Users\siju.manalikatil> $request = @{
+>>             Method = 'GET'
+>>             Uri    = 'https://management.azure.com/subscriptions/' + $SubscriptionId + '/providers/Microsoft.ApiManagement/deletedservices?api-version=2021-08-01'
+>>             Headers = @{Authorization = "Bearer $($token.Token)"}
+>>         }
+PS C:\Users\siju.manalikatil> Invoke-RestMethod @request
+
+value
+-----
+{}
+
